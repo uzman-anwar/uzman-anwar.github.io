@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Training LLMs to Verbalize Evaluation Awareness"
+title: "Training LLMs to Verbalize Evaluation Awareness (and Other Latent Information)"
 date:   2026-08-27 09:00:00
 image: /papers/verbalizing-eval-awareness/illustration.jpg
 categories: conference
