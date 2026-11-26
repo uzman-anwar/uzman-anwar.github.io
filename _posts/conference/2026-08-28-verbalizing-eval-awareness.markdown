@@ -8,6 +8,7 @@ topics: [selected, cot-monitorability, rl]
 author: "Usman Anwar"
 authors: "<strong>Usman Anwar</strong>, Sahar Abdelnabi, David Krueger"
 venue: "Under review"
+award: "AI4Good Workshop Oral"
 arxiv: https://arxiv.org/abs/2609.36316
 tweetprint: /verbalization-training/
 blog: https://www.lesswrong.com/posts/LYBmbP668hgHEJNiZ/improving-cot-monitorability-of-evaluation-awareness-via
