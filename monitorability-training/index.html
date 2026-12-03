@@ -178,13 +178,13 @@
         </article>
         <article class="post" id="ablations" data-number="12">
           <div class="post-meta"><span class="post-number">12 / 14</span><span>WHY THESE COMPONENTS?</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy ⧉</button></div>
-          <h2 class="post-title">Recall alone does not tell the whole story.</h2>
+          <h2 class="post-title">Ablations: both components matter.</h2>
           <div class="post-copy">
-            <p>Our objective combines lower-tail MI with a conditional output constraint. The ablations show why both matter.</p>
-            <p>On MBPP, removing the constraint increases recall, but the false-positive rate rises from <strong>3.9% to 20.1%</strong> and the true pass rate falls from <strong>48.6% to 20.7%</strong>. Optimizing mean MI instead of lower-tail MI also gives higher false positives and a lower true pass rate.</p>
-            <p>We want monitoring to improve while preserving useful capabilities. The full objective gives a better balance of those outcomes.</p>
+            <p>We ablate the two components of our objective on MBPP: the conditional divergence constraint and the focus on lower-tail MI.</p>
+            <p><strong>Without the divergence constraint,</strong> true pass falls from 48.6% to 20.7%, and the false-positive rate rises from 3.9% to 20.1%. Recall increases, but at the cost of task performance and specificity.</p>
+            <p><strong>Without lower-tail MI—using mean MI instead—</strong>true pass falls to 34.0%, and the false-positive rate rises to 13.8%. Both components contribute to improving monitoring while preserving useful capabilities.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/ablations.svg" aria-label="Enlarge objective ablations"><img src="assets/ablations.svg" loading="lazy" alt="Full method, mean MI with chi-squared, and lower-tail MI only: true pass rates 48.6, 34.0, and 20.7 percent; false-positive rates 3.9, 13.8, and 20.1 percent; recall 37.4, 47.7, and 54.5 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The full objective better preserves task performance and specificity. Error bars: ±1 SE; five full-method runs, four mean-MI runs, and three unconstrained runs.</span><a class="download-link" href="assets/ablations.png" download>PNG</a><a class="download-link" href="assets/ablations.svg" download>SVG</a></figcaption></figure>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/ablations.svg" aria-label="Enlarge objective ablations"><img src="assets/ablations.svg" width="1440" height="700" loading="lazy" alt="Full objective: true pass 48.6 ± 1.6%, false positives 3.9 ± 0.8%, recall 37.4 ± 7.2%. Without divergence: 20.7 ± 12.0%, 20.1 ± 8.5%, and 54.5 ± 4.5%. Without lower-tail MI: 34.0 ± 7.7%, 13.8 ± 4.6%, and 47.7 ± 3.8%. Each ablation is compared with the full objective."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Removing either component lowers true pass and increases false positives. Means ±1 SE across five full-objective runs, three runs without the divergence constraint, and four mean-MI runs.</span><a class="download-link" href="assets/ablations.png" download>PNG</a><a class="download-link" href="assets/ablations.svg" download>SVG</a></figcaption></figure>
         </article>
         <article class="post" id="routes" data-number="13">
           <div class="post-meta"><span class="post-number">13 / 14</span><span>TWO ROUTES TO IMPROVEMENT</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy ⧉</button></div>

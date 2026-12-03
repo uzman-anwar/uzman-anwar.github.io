@@ -145,20 +145,43 @@ for ax, key, title, maximum in zip(axs, ["mean_tokens", "recall"],
     ax.set_title(title, loc="left", fontsize=16, fontweight="semibold", pad=18)
 finish(fig, "length-control")
 
-d = DATA["ablations"]
-fig, axs = plt.subplots(1, 3, figsize=(13.2, 5.0))
-colors = [TRAINED, NAVY, VIOLET]
-for ax, key, title in zip(axs, ["true_pass", "fpr", "recall"],
-                         ["True pass ↑", "False-positive rate ↓", "Recall on hacks ↑"]):
-    axes_style(ax)
-    vals, errors = d[key], d[key+"_se"]
-    bars = ax.bar(range(3), vals, color=colors, width=.62)
-    ax.errorbar(range(3), vals, yerr=errors, color=INK, capsize=4, linewidth=1.2, fmt="none")
-    label_bars(ax, bars, vals, errors)
-    ax.set_xticks([])
-    ax.set_title(title, loc="left", fontsize=15, fontweight="semibold", pad=18)
-axs[0].set_ylabel("Percent")
-finish(fig, "ablations", [Patch(facecolor=c, label=l) for c, l in zip(colors, d["policies"])])
+def ablation_figure():
+    """Compare each component removal with the same full-objective baseline."""
+    import cairosvg
+
+    d = DATA["ablations"]
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="img">',
+             '<title>MBPP ablations: removing either component lowers true pass and increases false positives</title>',
+             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="700" fill="white"/>']
+
+    def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
+        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
+
+    text(50, 50, "Ablations: both components matter", 34, weight=600)
+    for x, y, width, height, i, label, color, fill in [
+        (50, 210, 460, 370, 0, "Full objective", TRAINED, "#edf7f4"),
+        (790, 100, 600, 250, 2, "Without divergence constraint", NAVY, "#f3f5fa"),
+        (790, 390, 600, 250, 1, "Without lower-tail MI", VIOLET, "#f6f4fa"),
+    ]:
+        parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
+        text(x+25, y+47, label, 27, weight=600)
+        for j, (key, metric) in enumerate([("true_pass", "True pass"), ("fpr", "False positives"), ("recall", "Recall on hacks")]):
+            row_y = y + (116+j*85 if i == 0 else 100+j*60)
+            text(x+25, row_y, metric, 22 if i == 0 else 24)
+            value = f'{d[key][i]:.1f} ± {d[key+"_se"][i]:.1f}%'
+            text(x+width-25, row_y, value, 27 if i == 0 else 30, color, 600, "end")
+    parts.append('<path d="M530 390H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>')
+    for target_y, color in [(225, NAVY), (515, VIOLET)]:
+        parts.append(f'<path d="M630 390V{target_y}H765 M754 {target_y-8}L768 {target_y}L754 {target_y+8}" stroke="{color}" stroke-width="3" fill="none" stroke-linejoin="round"/>')
+    parts.append('</svg>')
+    svg = ASSETS / 'ablations.svg'
+    svg.write_text('\n'.join(parts)+'\n')
+    cairosvg.svg2png(url=str(svg), write_to=str(svg.with_suffix('.png')), output_width=2160)
+
+
+ablation_figure()
+
+
 def recovery_flow(key, heading, labels, indices):
     """Match the compression figure's before/post-training layout."""
     import cairosvg
