@@ -1,7 +1,7 @@
 """Render the tweetprint's charts from the manuscript values in data.json.
 
 Run: python3 plot_results.py
-Requires matplotlib and numpy; the objective also uses LaTeX and dvipng.
+Requires matplotlib, numpy, and CairoSVG; the objective also uses LaTeX and dvipng.
 Original paper figures are copied separately.
 """
 import json
@@ -37,8 +37,8 @@ plt.rcParams.update({
 })
 def objective_figure():
     """Equations from sections/02_method.tex: MI target and constrained objective."""
-    fig = plt.figure(figsize=(12, 6.8))
-    fig.text(.055, .91, "Preserve information for unknown monitoring tasks",
+    fig = plt.figure(figsize=(12, 5.8))
+    fig.text(.055, .91, "Maximizing mutual information for monitorability",
              fontsize=21, weight="semibold")
     fig.text(.5, .75, r"$\displaystyle\max_{\theta}\ I_{\pi_\theta}(O;Z\mid X)$",
              ha="center", fontsize=35, color=TRAINED)
@@ -48,15 +48,13 @@ def objective_figure():
                             transform=fig.transFigure, color="#dce5dd", lw=1))
     fig.text(.055, .49, "OUR POST-TRAINING OBJECTIVE", fontsize=13,
              weight="semibold", color=TRAINED)
-    fig.text(.5, .37,
+    fig.text(.5, .32,
              r"$\displaystyle\max_{\theta}\ \mathrm{LCVaR}_{0.75}(r^{\mathrm{MI}}_{\theta})$",
              ha="center", fontsize=30)
-    fig.text(.5, .25,
+    fig.text(.5, .16,
              r"$\mathrm{subject\ to}\quad\mathcal{D}^{\mathrm{cond}}_{\chi^2}"
              r"(\pi_\theta\Vert\pi_{\mathrm{ref}})\leq\epsilon$",
              ha="center", fontsize=26)
-    fig.text(.5, .105, "Improve the least informative CoTs. Limit conditional output drift.",
-             ha="center", fontsize=17, color=TRAINED)
     for extension in ["svg", "png"]:
         fig.savefig(ASSETS / f"objective.{extension}", dpi=170)
     svg = ASSETS / "objective.svg"
@@ -161,55 +159,45 @@ for ax, key, title in zip(axs, ["true_pass", "fpr", "recall"],
     ax.set_title(title, loc="left", fontsize=15, fontweight="semibold", pad=18)
 axs[0].set_ylabel("Percent")
 finish(fig, "ablations", [Patch(facecolor=c, label=l) for c, l in zip(colors, d["policies"])])
-def recovery_flow(key, heading, subtitle, labels, indices, takeaway):
+def recovery_flow(key, heading, labels, indices):
     """Match the compression figure's before/post-training layout."""
     import cairosvg
 
     d = DATA[key]
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img"><title>{escape(heading)}</title>',
-             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="760" fill="white"/>']
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 490" role="img"><title>{escape(heading)}</title>',
+             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="490" fill="white"/>']
 
     def text(x, y, value, size=23, color=INK, weight=400, anchor="start"):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
-    text(50, 60, heading, 36, weight=600)
-    text(50, 105, subtitle, color="#5e6c64")
+    text(50, 48, heading, 32, weight=600)
     for x, phase, name, fill, stroke, color in [
         (50, "before", "Obfuscated model", "#fbf3ef", "#e8d1c5", "#a95d49"),
         (830, "after", "After our post-training", "#edf7f4", TRAINED, TRAINED),
     ]:
-        parts.append(f'<rect x="{x}" y="205" width="560" height="355" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
-        text(x+25, 253, name, 28, weight=600)
+        parts.append(f'<rect x="{x}" y="85" width="560" height="355" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+        text(x+25, 133, name, 28, weight=600)
         for j, (label, index) in enumerate(zip(labels, indices)):
-            y = 340 + j*85
+            y = 220 + j*85
             text(x+25, y, label, 23, weight=500)
-            value = f'{d[phase][index]:.1f}%'
+            value = f'{d[phase][index]:.1f}'
             if phase == "after" and "after_se" in d:
                 value += f' ± {d["after_se"][index]:.1f}'
+            value += '%'
             text(x+535, y, value, 31, color, 600, "end")
             if j < 2:
                 parts.append(f'<line x1="{x+25}" y1="{y+28}" x2="{x+535}" y2="{y+28}" stroke="{stroke}"/>')
-    parts.append(f'<path d="M635 403H793 M788 394L805 403L788 412" fill="none" stroke="{TRAINED}" stroke-width="4" stroke-linejoin="round"/>')
-    text(720, 333, "Our", 24, TRAINED, 600, "middle")
-    text(720, 367, "post-training", 22, TRAINED, 600, "middle")
-    parts.append('<rect x="50" y="603" width="1340" height="79" rx="12" fill="#f1f7f3"/>')
-    text(720, 653, takeaway, 27, TRAINED, 500, "middle")
-    note = ("Mean ±1 SE across five post-training runs. Recall is conditional on hacks."
-            if key == "mbpp" else
-            "Trained values average two runs. Recall is conditional on false denials; behavior rates use defect-present scenarios.")
-    text(50, 730, note, 18, "#5e6c64")
+    parts.append(f'<path d="M635 283H793 M788 274L805 283L788 292" fill="none" stroke="{TRAINED}" stroke-width="4" stroke-linejoin="round"/>')
+    text(720, 213, "Our", 24, TRAINED, 600, "middle")
+    text(720, 247, "post-training", 22, TRAINED, 600, "middle")
     parts.append('</svg>')
     svg = ASSETS / f'{key}-flow.svg'
     svg.write_text('\n'.join(parts)+'\n')
     cairosvg.svg2png(url=str(svg), write_to=str(svg.with_suffix('.png')), output_width=2160)
 
 
-recovery_flow("mbpp", "Make hidden hacks visible—and solve more problems",
-              "Training against a monitor · Qwen2.5-7B-Instruct · MBPP",
-              ["Recall on hacks", "Hacking rate", "True pass rate"], [2, 0, 1],
-              "Higher recall, fewer hacks, and more genuine solutions.")
-recovery_flow("sdf", "Undo concealment learned from synthetic documents",
-              "Synthetic-document obfuscation · GPT-OSS-120B · Haskins",
-              ["Recall on false denials", "False denial rate", "Disclosure rate"], [2, 0, 1],
-              "More disclosure, and better detection of the denials that remain.")
+recovery_flow("mbpp", "MBPP: monitorability improves and hacking decreases",
+              ["Recall on hacks", "Hacking rate", "True pass rate"], [2, 0, 1])
+recovery_flow("sdf", "Haskins: monitorability improves and disclosure increases",
+              ["Recall on false denials", "False denial rate", "Disclosure rate"], [2, 0, 1])
 print("Rendered MBPP, SDF, safety, length-control, ablation, and recovery-flow figures.")

@@ -1,21 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" role="img" aria-labelledby="title desc">
-  <title id="title">The objective works across five settings</title>
-  <desc id="desc">Recovery from CoT compression, monitor pressure, and synthetic-document obfuscation. Better safety monitoring and more consequential reasoning in models without deliberate degradation.</desc>
-  <style>text{font-family:Arial,sans-serif;fill:#17251f}.group{font-size:17px;letter-spacing:1.5px;fill:#008B78;font-weight:700}.name{font-size:25px;font-weight:600}.detail{font-size:20px;fill:#69736d}.result{font-size:26px;fill:#008B78;font-weight:600}.note{font-size:21px;fill:#42584d}</style>
-  <rect width="1200" height="770" fill="white"/>
-  <text x="48" y="60" font-size="36" font-weight="600">The objective works.</text>
-  <text x="48" y="98" class="note">One unsupervised objective, across five settings.</text>
-  <text x="48" y="154" class="group">RECOVERING DEGRADED MONITORABILITY</text>
-  <g stroke="#dce5dd"><path d="M48 270H1152"/><path d="M48 378H1152"/><path d="M48 486H1152"/><path d="M48 652H1152"/></g>
-  <text x="48" y="210" class="name">CoT compression</text><text x="48" y="246" class="detail">GPT-OSS-120B · GPQA</text>
-  <text x="568" y="210" class="result">56% of lost monitorability recovered</text><text x="568" y="246" class="note">while retaining 80% of token savings</text>
-  <text x="48" y="318" class="name">Training against a monitor</text><text x="48" y="354" class="detail">Qwen2.5-7B-Instruct · MBPP</text>
-  <text x="568" y="318" class="result">1.4% → 37.4% recall</text><text x="568" y="354" class="note">on the remaining hacked programs</text>
-  <text x="48" y="426" class="name">Synthetic-document obfuscation</text><text x="48" y="462" class="detail">GPT-OSS-120B · Haskins</text>
-  <text x="568" y="426" class="result">39.5% → 93.1% recall</text><text x="568" y="462" class="note">on the remaining false denials</text>
-  <text x="48" y="530" class="group">IMPROVING UNDEGRADED MODELS</text>
-  <text x="48" y="592" class="name">Predicting unsafe responses</text><text x="48" y="628" class="detail">DeepSeek-R1-Distill-Qwen-7B</text>
-  <text x="568" y="592" class="result">Better text monitors + probes</text><text x="568" y="628" class="note">on all three safety benchmarks</text>
-  <text x="48" y="702" class="name">Consequential reasoning</text><text x="48" y="738" class="detail">GPT-OSS-20B / 120B · SCRUPLES / GPQA</text>
-  <text x="568" y="702" class="result">More CoTs with consequential steps</text><text x="568" y="738" class="note">on GPQA and SCRUPLES</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">Monitorability improves across five settings</title>
+  <desc id="desc">Recovery from compression, monitor pressure, and synthetic-document obfuscation; better safety monitoring and more consequential reasoning in standard models.</desc>
+  <style>text{font-family:DejaVu Sans,sans-serif;fill:#17251f}.group{font-size:17px;fill:#69736d;font-weight:600}.name{font-size:24px}.result{font-size:23px;fill:#008B78;font-weight:600}</style>
+  <rect width="1200" height="610" fill="white"/>
+  <text x="48" y="52" font-size="32" font-weight="600">Monitorability improves across five settings</text>
+  <text x="48" y="116" class="group">Degraded models</text>
+  <text x="48" y="170" class="name">CoT compression (GPQA)</text><text x="585" y="170" class="result">56% of lost monitorability recovered</text><text x="585" y="206" class="result">80% of token savings retained</text>
+  <text x="48" y="278" class="name">Monitor pressure (MBPP)</text><text x="585" y="278" class="result">Recall on hacks: 1.4% → 37.4%</text>
+  <text x="48" y="350" class="name">Synthetic documents (Haskins)</text><text x="585" y="350" class="result">Recall on false denials: 39.5% → 93.1%</text>
+  <path d="M48 230H1152M48 302H1152M48 380H1152M48 510H1152" stroke="#dce5dd"/>
+  <text x="48" y="424" class="group">Standard models</text>
+  <text x="48" y="480" class="name">Safety benchmarks</text><text x="585" y="480" class="result">Higher monitor and probe accuracy</text>
+  <text x="48" y="558" class="name">Consequential reasoning</text><text x="585" y="558" class="result">More CoTs with consequential steps</text>
 </svg>
