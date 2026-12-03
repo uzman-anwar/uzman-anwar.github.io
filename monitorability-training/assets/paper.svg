@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Monitorability Is Trainable</title>
-  <desc id="desc">Usman Anwar, Tim Bakker, Christos Louizos, and David Krueger. We show that maximizing mutual information under a divergence constraint is effective at undoing CoT obfuscation and recovering or improving monitorability across diverse scenarios.</desc>
+  <desc id="desc">Usman Anwar, Tim Bakker, Christos Louizos, and David Krueger. We propose an objective for improving monitorability and show that maximizing mutual information under a divergence constraint is effective at undoing CoT obfuscation and recovering or improving monitorability across diverse scenarios.</desc>
   <rect width="1200" height="630" fill="#f4f4ed"/>
   <text x="600" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#008B78">Monitorability Is Trainable.</text>
   <text x="600" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#008B78">Post-Training for Chain-of-Thought Monitorability</text>
   <text x="600" y="309" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#17251f">Usman Anwar* · Tim Bakker* · Christos Louizos · David Krueger</text>
-  <rect x="30" y="376" width="1140" height="215" rx="12" fill="#e9f1e6"/>
-  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-style="italic" fill="#17251f">
-    <text x="600" y="433">We show that maximizing mutual information under a divergence</text>
-    <text x="600" y="492">constraint is effective at undoing CoT obfuscation and recovering</text>
-    <text x="600" y="551">or improving monitorability across diverse scenarios.</text>
+  <rect x="30" y="367" width="1140" height="238" rx="12" fill="#e9f1e6"/>
+  <g font-family="Arial,sans-serif" font-size="38" font-style="italic" fill="#17251f" xml:space="preserve">
+    <text x="72.20" y="411">We </text>
+    <text x="139.08" y="411" fill="#147DA6">propose</text>
+    <text x="276.44" y="411"> an objective for improving monitorability and </text>
+    <text x="1045.08" y="411" fill="#147DA6">show</text>
+    <text x="50.72" y="465">that maximizing mutual information under a divergence constraint</text>
+    <text x="119.33" y="519">is effective at undoing CoT obfuscation and recovering or</text>
+    <text x="180.72" y="573">improving monitorability across diverse scenarios.</text>
   </g>
-  <path d="M79 445Q145 451 221 445" fill="none" stroke="#008B78" stroke-width="3" stroke-linecap="round"/>
 </svg>
