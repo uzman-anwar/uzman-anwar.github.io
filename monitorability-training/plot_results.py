@@ -146,63 +146,39 @@ for ax, key, title, maximum in zip(axs, ["mean_tokens", "recall"],
 finish(fig, "length-control")
 
 def ablation_figure():
-    """Summarize one-component ablations across MBPP, GPQA, and safety."""
+    """Show the broad role of each component in the original branching layout."""
     import cairosvg
-    from PIL import ImageFont
 
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 27)
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">',
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">',
              '<title id="title">Why both objective components matter</title>',
-             '<desc id="desc">Lower-tail optimization stabilizes training and improves worst-case monitorability. The conditional chi-squared constraint limits behavioral changes. Each panel compares the full objective with removal of one component, holding the other fixed, on MBPP, GPQA-Diamond, and three safety benchmarks.</desc>',
-             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="1020" fill="white"/>']
+             '<desc id="desc">The full objective branches to two ablations. Removing chi-squared produces greater behavioral changes and lower task performance. Replacing lower-tail optimization with mean MI produces less stable training and worse worst-case monitorability. Evidence spans MBPP, GPQA-Diamond, and safety benchmarks.</desc>',
+             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="680" fill="white"/>']
 
-    def text(x, y, value, size=27, color=INK, weight=400):
-        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>')
+    def text(x, y, value, size=28, color=INK, weight=400):
+        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(value)}</text>')
 
-    def wrapped(x, y, value, width=1050):
-        lines, line = [], ""
-        for word in value.split():
-            candidate = (line + " " + word).strip()
-            if font.getlength(candidate) > width and line:
-                lines.append(line)
-                line = word
-            else:
-                line = candidate
-        lines.append(line)
-        for i, line in enumerate(lines):
-            text(x, y + i*37, line)
+    parts.append(f'<rect x="50" y="210" width="460" height="260" rx="12" fill="#edf7f4" stroke="{TRAINED}" stroke-width="2"/>')
+    text(80, 260, "The full objective", 33, TRAINED, 600)
+    text(80, 303, "Lower-tail MI + χ²", 26, TRAINED)
+    text(80, 366, "Improve monitorability.", 29)
+    text(80, 411, "Preserve useful behavior.", 29)
 
-    summary = DATA["ablation_summary"]
-    gpqa = summary["gpqa_lower_tail_vs_mean_mi"]
-    unsafe = ' · '.join(f'{name} {before:.1f}% → {after:.1f}%'
-                        for name, before, after in zip(DATA["safety"]["benchmarks"],
-                        DATA["safety"]["unsafe_after"], summary["safety_unsafe_without_chi2"]))
-    panels = [
-        (20, TRAINED, "#edf7f4", "Lower-tail optimization",
-         "Stabilizes training and improves worst-case monitorability",
-         "Replace lower-tail MI with mean MI; hold the χ² budget fixed.",
-         [("MBPP", "Less stable training, including a late collapse in one run. Fewer programs pass all tests; hacking stays similar."),
-          ("GPQA-Diamond", f'Mean monitorability: {gpqa["mean_monitorability"][0]:.3f} → {gpqa["mean_monitorability"][1]:.3f}. Worst-of-four: {gpqa["worst_of_four"][0]:.3f} → {gpqa["worst_of_four"][1]:.3f}.'),
-          ("Safety", "Worst-class F1 falls for both the CoT monitor and the probe on all three benchmarks.")]),
-        (520, NAVY, "#f2f5fa", "Conditional χ² constraint",
-         "Limits behavioral changes during MI training",
-         "Remove the χ² constraint; hold the lower-tail objective fixed.",
-         [("MBPP", "Recall increases, but full-test pass rate more than halves and false positives rise 5×."),
-          ("GPQA-Diamond", "Accuracy and mean monitorability fall, while CoTs become about 4× longer."),
-          ("Safety", "Large shifts in unsafe continuation rates:")]),
-    ]
-    for y, color, fill, component, takeaway, intervention, rows in panels:
-        parts.append(f'<rect x="20" y="{y}" width="1400" height="480" rx="12" fill="{fill}"/>')
-        text(55, y+48, component, 31, color, 600)
-        text(55, y+94, takeaway, 34, INK, 600)
-        text(55, y+138, intervention, 25, "#5e6c64")
-        parts.append(f'<line x1="55" y1="{y+161}" x2="1385" y2="{y+161}" stroke="#d8e3df"/>')
-        for i, (environment, result) in enumerate(rows):
-            row_y = y + 211 + i*91
-            text(55, row_y, environment, 25, color, 600)
-            wrapped(290, row_y, result)
-        if y == 520:
-            text(290, y+436, unsafe, 22, color)
+    for y, color, fill, title, results, note in [
+        (40, NAVY, "#f3f5fa", "Without the χ² constraint",
+         ["Greater behavioral changes.", "Lower task performance."],
+         "Lower-tail objective unchanged."),
+        (380, VIOLET, "#f6f4fa", "Without lower-tail optimization",
+         ["Less stable training.", "Worse worst-case monitorability."],
+         "Use mean MI; χ² unchanged."),
+    ]:
+        parts.append(f'<rect x="790" y="{y}" width="600" height="260" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
+        text(815, y+50, title, 30, color, 600)
+        for i, result in enumerate(results):
+            text(815, y+116+i*45, result, 28)
+        text(815, y+222, note, 22, "#69736d")
+    parts.append('<path d="M530 340H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>')
+    for target_y, color in [(170, NAVY), (510, VIOLET)]:
+        parts.append(f'<path d="M630 340V{target_y}H765 M754 {target_y-8}L768 {target_y}L754 {target_y+8}" stroke="{color}" stroke-width="3" fill="none" stroke-linejoin="round"/>')
     parts.append('</svg>')
     svg = ASSETS / 'ablations.svg'
     svg.write_text('\n'.join(parts)+'\n')
