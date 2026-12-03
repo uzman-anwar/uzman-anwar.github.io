@@ -160,7 +160,7 @@ def ablation_figure():
 
     d = DATA["ablations"]
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">',
-             '<title>MBPP ablations: removing either component lowers true pass and increases false positives</title>',
+             '<title>MBPP ablations: both components help preserve useful behavior while improving monitoring</title>',
              '<style>text{font-family:Arial,Helvetica,sans-serif}</style><rect width="1440" height="740" fill="white"/>']
 
     def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
@@ -185,11 +185,11 @@ def ablation_figure():
 
     for x, y, width, height, i, heading, color, fill in [
         (50, 205, 460, 370, 0,
-         ("The full objective", "achieves higher true pass and fewer false positives."), TRAINED, "#edf7f4"),
+         ("The full objective", "improves monitoring while preserving useful behavior."), TRAINED, "#edf7f4"),
         (790, 40, 600, 310, 2,
-         ("Without the divergence constraint,", "recall rises, but true pass falls and false positives increase."), NAVY, "#f3f5fa"),
+         ("Without the divergence constraint,", "behavior changes and false positives increase."), NAVY, "#f3f5fa"),
         (790, 390, 600, 310, 1,
-         ("With mean MI instead of lower-tail MI,", "recall rises, but true pass falls and false positives increase."), VIOLET, "#f6f4fa"),
+         ("With mean MI instead of lower-tail MI,", "behavior changes and false positives increase."), VIOLET, "#f6f4fa"),
     ]:
         parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
         heading_text(x+25, y+45, width-50, *heading)

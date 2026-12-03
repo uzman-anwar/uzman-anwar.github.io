@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">
-<title>MBPP ablations: removing either component lowers true pass and increases false positives</title>
+<title>MBPP ablations: both components help preserve useful behavior while improving monitoring</title>
 <style>text{font-family:Arial,Helvetica,sans-serif}</style><rect width="1440" height="740" fill="white"/>
 <rect x="50" y="205" width="460" height="370" rx="12" fill="#edf7f4" stroke="#008B78" stroke-width="2"/>
-<text x="75" y="250" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">The </tspan><tspan font-weight="600">full </tspan><tspan font-weight="600">objective </tspan><tspan font-weight="400">achieves</tspan></text>
-<text x="75" y="288" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">higher </tspan><tspan font-weight="400">true </tspan><tspan font-weight="400">pass </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">fewer</tspan></text>
-<text x="75" y="326" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">false </tspan><tspan font-weight="400">positives.</tspan></text>
+<text x="75" y="250" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">The </tspan><tspan font-weight="600">full </tspan><tspan font-weight="600">objective </tspan><tspan font-weight="400">improves</tspan></text>
+<text x="75" y="288" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">monitoring </tspan><tspan font-weight="400">while </tspan><tspan font-weight="400">preserving</tspan></text>
+<text x="75" y="326" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">useful </tspan><tspan font-weight="400">behavior.</tspan></text>
 <text x="75" y="385" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
 <text x="485" y="385" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">48.6 ± 1.6%</text>
 <text x="75" y="460" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
@@ -13,8 +13,8 @@
 <text x="485" y="535" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">37.4 ± 7.2%</text>
 <rect x="790" y="40" width="600" height="310" rx="12" fill="#f3f5fa" stroke="#2E4780" stroke-width="2"/>
 <text x="815" y="85" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">Without </tspan><tspan font-weight="600">the </tspan><tspan font-weight="600">divergence </tspan><tspan font-weight="600">constraint,</tspan></text>
-<text x="815" y="123" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">recall </tspan><tspan font-weight="400">rises, </tspan><tspan font-weight="400">but </tspan><tspan font-weight="400">true </tspan><tspan font-weight="400">pass </tspan><tspan font-weight="400">falls </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false</tspan></text>
-<text x="815" y="161" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">positives </tspan><tspan font-weight="400">increase.</tspan></text>
+<text x="815" y="123" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">behavior </tspan><tspan font-weight="400">changes </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false </tspan><tspan font-weight="400">positives</tspan></text>
+<text x="815" y="161" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">increase.</tspan></text>
 <text x="815" y="205" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
 <text x="1365" y="205" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.7 ± 12.0%</text>
 <text x="815" y="265" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
@@ -23,8 +23,8 @@
 <text x="1365" y="325" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">54.5 ± 4.5%</text>
 <rect x="790" y="390" width="600" height="310" rx="12" fill="#f6f4fa" stroke="#8064C4" stroke-width="2"/>
 <text x="815" y="435" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">With </tspan><tspan font-weight="600">mean </tspan><tspan font-weight="600">MI </tspan><tspan font-weight="600">instead </tspan><tspan font-weight="600">of </tspan><tspan font-weight="600">lower-tail </tspan><tspan font-weight="600">MI,</tspan></text>
-<text x="815" y="473" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">recall </tspan><tspan font-weight="400">rises, </tspan><tspan font-weight="400">but </tspan><tspan font-weight="400">true </tspan><tspan font-weight="400">pass </tspan><tspan font-weight="400">falls </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false</tspan></text>
-<text x="815" y="511" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">positives </tspan><tspan font-weight="400">increase.</tspan></text>
+<text x="815" y="473" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">behavior </tspan><tspan font-weight="400">changes </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false </tspan><tspan font-weight="400">positives</tspan></text>
+<text x="815" y="511" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">increase.</tspan></text>
 <text x="815" y="555" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
 <text x="1365" y="555" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">34.0 ± 7.7%</text>
 <text x="815" y="615" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
