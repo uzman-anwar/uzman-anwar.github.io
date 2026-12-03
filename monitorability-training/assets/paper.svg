@@ -3,9 +3,8 @@
   <desc id="desc">Usman Anwar, Tim Bakker, Christos Louizos, and David Krueger. We show that maximizing mutual information under a divergence constraint is effective at undoing CoT obfuscation and recovering or improving monitorability across diverse scenarios.</desc>
   <rect width="1200" height="630" fill="#f4f4ed"/>
   <text x="600" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#008B78">Monitorability Is Trainable.</text>
-  <text x="600" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#42584d">Post-Training for Chain-of-Thought Monitorability</text>
+  <text x="600" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#008B78">Post-Training for Chain-of-Thought Monitorability</text>
   <text x="600" y="309" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#17251f">Usman Anwar* · Tim Bakker* · Christos Louizos · David Krueger</text>
-  <text x="600" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#69736d">* Equal contribution</text>
   <path d="M180 389H1020" stroke="#cbd7cc"/>
   <g text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#42584d">
     <text x="600" y="449">We show that maximizing mutual information under a divergence</text>
