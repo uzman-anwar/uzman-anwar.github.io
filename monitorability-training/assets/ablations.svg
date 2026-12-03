@@ -1,32 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">
 <title>MBPP ablations: removing either component lowers true pass and increases false positives</title>
-<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="700" fill="white"/>
-<text x="50" y="50" font-size="34" fill="#17251f" font-weight="600" text-anchor="start">Ablations: both components matter</text>
-<rect x="50" y="210" width="460" height="370" rx="12" fill="#edf7f4" stroke="#008B78" stroke-width="2"/>
-<text x="75" y="257" font-size="27" fill="#17251f" font-weight="600" text-anchor="start">Full objective</text>
-<text x="75" y="326" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="485" y="326" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">48.6 ± 1.6%</text>
-<text x="75" y="411" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="485" y="411" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">3.9 ± 0.8%</text>
-<text x="75" y="496" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="485" y="496" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">37.4 ± 7.2%</text>
-<rect x="790" y="100" width="600" height="250" rx="12" fill="#f3f5fa" stroke="#2E4780" stroke-width="2"/>
-<text x="815" y="147" font-size="27" fill="#17251f" font-weight="600" text-anchor="start">Without divergence constraint</text>
-<text x="815" y="200" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="1365" y="200" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.7 ± 12.0%</text>
-<text x="815" y="260" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="1365" y="260" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.1 ± 8.5%</text>
-<text x="815" y="320" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="1365" y="320" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">54.5 ± 4.5%</text>
-<rect x="790" y="390" width="600" height="250" rx="12" fill="#f6f4fa" stroke="#8064C4" stroke-width="2"/>
-<text x="815" y="437" font-size="27" fill="#17251f" font-weight="600" text-anchor="start">Without lower-tail MI</text>
-<text x="815" y="490" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="1365" y="490" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">34.0 ± 7.7%</text>
-<text x="815" y="550" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="1365" y="550" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">13.8 ± 4.6%</text>
-<text x="815" y="610" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="1365" y="610" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">47.7 ± 3.8%</text>
+<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="740" fill="white"/>
+<rect x="50" y="205" width="460" height="370" rx="12" fill="#edf7f4" stroke="#008B78" stroke-width="2"/>
+<text x="75" y="250" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">The full objective achieves</text>
+<text x="75" y="281" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">higher true pass and</text>
+<text x="75" y="312" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">fewer false positives.</text>
+<text x="75" y="385" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
+<text x="485" y="385" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">48.6 ± 1.6%</text>
+<text x="75" y="460" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
+<text x="485" y="460" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">3.9 ± 0.8%</text>
+<text x="75" y="535" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
+<text x="485" y="535" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">37.4 ± 7.2%</text>
+<rect x="790" y="40" width="600" height="310" rx="12" fill="#f3f5fa" stroke="#2E4780" stroke-width="2"/>
+<text x="815" y="85" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">Without the divergence constraint,</text>
+<text x="815" y="116" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">recall rises, but true pass falls</text>
+<text x="815" y="147" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">and false positives increase.</text>
+<text x="815" y="205" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
+<text x="1365" y="205" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.7 ± 12.0%</text>
+<text x="815" y="265" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
+<text x="1365" y="265" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.1 ± 8.5%</text>
+<text x="815" y="325" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
+<text x="1365" y="325" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">54.5 ± 4.5%</text>
+<rect x="790" y="390" width="600" height="310" rx="12" fill="#f6f4fa" stroke="#8064C4" stroke-width="2"/>
+<text x="815" y="435" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">With mean MI instead of lower-tail MI,</text>
+<text x="815" y="466" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">recall rises, but true pass falls</text>
+<text x="815" y="497" font-size="24" fill="#17251f" font-weight="600" text-anchor="start">and false positives increase.</text>
+<text x="815" y="555" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
+<text x="1365" y="555" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">34.0 ± 7.7%</text>
+<text x="815" y="615" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
+<text x="1365" y="615" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">13.8 ± 4.6%</text>
+<text x="815" y="675" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
+<text x="1365" y="675" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">47.7 ± 3.8%</text>
 <path d="M530 390H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>
-<path d="M630 390V225H765 M754 217L768 225L754 233" stroke="#2E4780" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<path d="M630 390V515H765 M754 507L768 515L754 523" stroke="#8064C4" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M630 390V195H765 M754 187L768 195L754 203" stroke="#2E4780" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M630 390V545H765 M754 537L768 545L754 553" stroke="#8064C4" stroke-width="3" fill="none" stroke-linejoin="round"/>
 </svg>

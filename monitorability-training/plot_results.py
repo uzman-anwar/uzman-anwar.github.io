@@ -150,28 +150,31 @@ def ablation_figure():
     import cairosvg
 
     d = DATA["ablations"]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="img">',
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">',
              '<title>MBPP ablations: removing either component lowers true pass and increases false positives</title>',
-             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="700" fill="white"/>']
+             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="740" fill="white"/>']
 
     def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
-    text(50, 50, "Ablations: both components matter", 34, weight=600)
-    for x, y, width, height, i, label, color, fill in [
-        (50, 210, 460, 370, 0, "Full objective", TRAINED, "#edf7f4"),
-        (790, 100, 600, 250, 2, "Without divergence constraint", NAVY, "#f3f5fa"),
-        (790, 390, 600, 250, 1, "Without lower-tail MI", VIOLET, "#f6f4fa"),
+    for x, y, width, height, i, heading, color, fill in [
+        (50, 205, 460, 370, 0,
+         ["The full objective achieves", "higher true pass and", "fewer false positives."], TRAINED, "#edf7f4"),
+        (790, 40, 600, 310, 2,
+         ["Without the divergence constraint,", "recall rises, but true pass falls", "and false positives increase."], NAVY, "#f3f5fa"),
+        (790, 390, 600, 310, 1,
+         ["With mean MI instead of lower-tail MI,", "recall rises, but true pass falls", "and false positives increase."], VIOLET, "#f6f4fa"),
     ]:
         parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
-        text(x+25, y+47, label, 27, weight=600)
+        for line, label in enumerate(heading):
+            text(x+25, y+45+line*31, label, 24, weight=600)
         for j, (key, metric) in enumerate([("true_pass", "True pass"), ("fpr", "False positives"), ("recall", "Recall on hacks")]):
-            row_y = y + (116+j*85 if i == 0 else 100+j*60)
+            row_y = y + (180+j*75 if i == 0 else 165+j*60)
             text(x+25, row_y, metric, 22 if i == 0 else 24)
             value = f'{d[key][i]:.1f} ± {d[key+"_se"][i]:.1f}%'
             text(x+width-25, row_y, value, 27 if i == 0 else 30, color, 600, "end")
     parts.append('<path d="M530 390H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>')
-    for target_y, color in [(225, NAVY), (515, VIOLET)]:
+    for target_y, color in [(195, NAVY), (545, VIOLET)]:
         parts.append(f'<path d="M630 390V{target_y}H765 M754 {target_y-8}L768 {target_y}L754 {target_y+8}" stroke="{color}" stroke-width="3" fill="none" stroke-linejoin="round"/>')
     parts.append('</svg>')
     svg = ASSETS / 'ablations.svg'
