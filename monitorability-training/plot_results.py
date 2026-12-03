@@ -152,7 +152,7 @@ def ablation_figure():
     d = DATA["ablations"]
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">',
              '<title>MBPP ablations: removing either component lowers true pass and increases false positives</title>',
-             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="740" fill="white"/>']
+             '<style>text{font-family:Arial,Helvetica,sans-serif}</style><rect width="1440" height="740" fill="white"/>']
 
     def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
@@ -167,7 +167,7 @@ def ablation_figure():
     ]:
         parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
         for line, label in enumerate(heading):
-            text(x+25, y+45+line*31, label, 24, weight=600)
+            text(x+25, y+45+line*31, label, 24, weight=600 if line == 0 else 400)
         for j, (key, metric) in enumerate([("true_pass", "True pass"), ("fpr", "False positives"), ("recall", "Recall on hacks")]):
             row_y = y + (180+j*75 if i == 0 else 165+j*60)
             text(x+25, row_y, metric, 22 if i == 0 else 24)
