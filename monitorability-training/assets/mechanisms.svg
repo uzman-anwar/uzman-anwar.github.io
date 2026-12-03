@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
 <title id="title">What explains the monitorability gains?</title>
-<desc id="desc">Length alone and answer copying alone do not explain the overall gains. The analyses connect improved monitorability to more faithful reasoning across the settings studied.</desc>
+<desc id="desc">Length and answer copying do not explain the overall gains. The analyses connect improved monitorability to more faithful reasoning across the settings studied.</desc>
 <style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1200" height="510" fill="white"/>
 <rect x="12" y="12" width="1176" height="150" rx="10" fill="#fcf6f2"/>
 <path d="M54 61L88 95M88 61L54 95" fill="none" stroke="#a95d49" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="130" y="82" font-size="43" font-weight="600" fill="#a95d49">Longer CoTs alone</text>
+<text x="130" y="82" font-size="43" font-weight="600" fill="#a95d49">Longer CoTs</text>
 <text x="130" y="129" font-size="28" fill="#53665a">The gains extend beyond extra reasoning tokens.</text>
 <rect x="12" y="180" width="1176" height="150" rx="10" fill="#fcf6f2"/>
 <path d="M54 229L88 263M88 229L54 263" fill="none" stroke="#a95d49" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="130" y="250" font-size="43" font-weight="600" fill="#a95d49">Answer copying alone</text>
-<text x="130" y="297" font-size="28" fill="#53665a">The gains persist without detected answer copies.</text>
+<text x="130" y="250" font-size="43" font-weight="600" fill="#a95d49">Answer copying</text>
+<text x="130" y="297" font-size="28" fill="#53665a">The gains persist even when answer copies are removed.</text>
 <rect x="12" y="348" width="1176" height="150" rx="10" fill="#edf7f4"/>
 <path d="M50 416L65 431L95 395" fill="none" stroke="#008B78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="130" y="418" font-size="43" font-weight="600" fill="#008B78">More faithful reasoning</text>
