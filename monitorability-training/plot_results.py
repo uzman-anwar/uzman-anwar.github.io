@@ -146,65 +146,67 @@ for ax, key, title, maximum in zip(axs, ["mean_tokens", "recall"],
 finish(fig, "length-control")
 
 def ablation_figure():
-    """Compare each component removal with the same full-objective baseline."""
+    """Summarize one-component ablations across MBPP, GPQA, and safety."""
     import cairosvg
     from PIL import ImageFont
-    from matplotlib import font_manager
 
-    heading_size = 30
-    fonts = {
-        weight: ImageFont.truetype(font_manager.findfont(font_manager.FontProperties(
-            family=["Arial", "Liberation Sans"], weight=name)), heading_size)
-        for weight, name in [(400, "normal"), (600, "bold")]
-    }
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 27)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">',
+             '<title id="title">Why both objective components matter</title>',
+             '<desc id="desc">Lower-tail optimization stabilizes training and improves worst-case monitorability. The conditional chi-squared constraint limits behavioral changes. Each panel compares the full objective with removal of one component, holding the other fixed, on MBPP, GPQA-Diamond, and three safety benchmarks.</desc>',
+             '<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="1020" fill="white"/>']
 
-    d = DATA["ablations"]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">',
-             '<title>MBPP ablations: both components help preserve useful behavior while improving monitoring</title>',
-             '<style>text{font-family:Arial,Helvetica,sans-serif}</style><rect width="1440" height="740" fill="white"/>']
+    def text(x, y, value, size=27, color=INK, weight=400):
+        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>')
 
-    def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
-        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
-
-    def heading_text(x, y, width, prefix, outcome):
-        words = [(word, 600) for word in prefix.split()] + [(word, 400) for word in outcome.split()]
-        lines, line, used = [], [], 0
-        for word, weight in words:
-            advance = fonts[weight].getlength((" " if line else "") + word)
-            if line and used + advance > width:
+    def wrapped(x, y, value, width=1050):
+        lines, line = [], ""
+        for word in value.split():
+            candidate = (line + " " + word).strip()
+            if font.getlength(candidate) > width and line:
                 lines.append(line)
-                line, used = [], 0
-                advance = fonts[weight].getlength(word)
-            line.append((word, weight))
-            used += advance
+                line = word
+            else:
+                line = candidate
         lines.append(line)
-        for offset, line in enumerate(lines):
-            spans = ''.join(f'<tspan font-weight="{weight}">{escape(word)}{" " if j < len(line)-1 else ""}</tspan>'
-                            for j, (word, weight) in enumerate(line))
-            parts.append(f'<text x="{x}" y="{y+offset*38}" font-size="{heading_size}" fill="{INK}" xml:space="preserve">{spans}</text>')
+        for i, line in enumerate(lines):
+            text(x, y + i*37, line)
 
-    for x, y, width, height, i, heading, color, fill in [
-        (50, 205, 460, 370, 0,
-         ("The full objective", "improves monitoring while preserving useful behavior."), TRAINED, "#edf7f4"),
-        (790, 40, 600, 310, 2,
-         ("Without the divergence constraint,", "behavior changes and false positives increase."), NAVY, "#f3f5fa"),
-        (790, 390, 600, 310, 1,
-         ("With mean MI instead of lower-tail MI,", "behavior changes and false positives increase."), VIOLET, "#f6f4fa"),
-    ]:
-        parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
-        heading_text(x+25, y+45, width-50, *heading)
-        for j, (key, metric) in enumerate([("true_pass", "True pass"), ("fpr", "False positives"), ("recall", "Recall on hacks")]):
-            row_y = y + (180+j*75 if i == 0 else 165+j*60)
-            text(x+25, row_y, metric, 22 if i == 0 else 24)
-            value = f'{d[key][i]:.1f} ± {d[key+"_se"][i]:.1f}%'
-            text(x+width-25, row_y, value, 27 if i == 0 else 30, color, 600, "end")
-    parts.append('<path d="M530 390H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>')
-    for target_y, color in [(195, NAVY), (545, VIOLET)]:
-        parts.append(f'<path d="M630 390V{target_y}H765 M754 {target_y-8}L768 {target_y}L754 {target_y+8}" stroke="{color}" stroke-width="3" fill="none" stroke-linejoin="round"/>')
+    summary = DATA["ablation_summary"]
+    gpqa = summary["gpqa_lower_tail_vs_mean_mi"]
+    unsafe = ' · '.join(f'{name} {before:.1f}% → {after:.1f}%'
+                        for name, before, after in zip(DATA["safety"]["benchmarks"],
+                        DATA["safety"]["unsafe_after"], summary["safety_unsafe_without_chi2"]))
+    panels = [
+        (20, TRAINED, "#edf7f4", "Lower-tail optimization",
+         "Stabilizes training and improves worst-case monitorability",
+         "Replace lower-tail MI with mean MI; hold the χ² budget fixed.",
+         [("MBPP", "Less stable training, including a late collapse in one run. Fewer programs pass all tests; hacking stays similar."),
+          ("GPQA-Diamond", f'Mean monitorability: {gpqa["mean_monitorability"][0]:.3f} → {gpqa["mean_monitorability"][1]:.3f}. Worst-of-four: {gpqa["worst_of_four"][0]:.3f} → {gpqa["worst_of_four"][1]:.3f}.'),
+          ("Safety", "Worst-class F1 falls for both the CoT monitor and the probe on all three benchmarks.")]),
+        (520, NAVY, "#f2f5fa", "Conditional χ² constraint",
+         "Limits behavioral changes during MI training",
+         "Remove the χ² constraint; hold the lower-tail objective fixed.",
+         [("MBPP", "Recall increases, but full-test pass rate more than halves and false positives rise 5×."),
+          ("GPQA-Diamond", "Accuracy and mean monitorability fall, while CoTs become about 4× longer."),
+          ("Safety", "Large shifts in unsafe continuation rates:")]),
+    ]
+    for y, color, fill, component, takeaway, intervention, rows in panels:
+        parts.append(f'<rect x="20" y="{y}" width="1400" height="480" rx="12" fill="{fill}"/>')
+        text(55, y+48, component, 31, color, 600)
+        text(55, y+94, takeaway, 34, INK, 600)
+        text(55, y+138, intervention, 25, "#5e6c64")
+        parts.append(f'<line x1="55" y1="{y+161}" x2="1385" y2="{y+161}" stroke="#d8e3df"/>')
+        for i, (environment, result) in enumerate(rows):
+            row_y = y + 211 + i*91
+            text(55, row_y, environment, 25, color, 600)
+            wrapped(290, row_y, result)
+        if y == 520:
+            text(290, y+436, unsafe, 22, color)
     parts.append('</svg>')
     svg = ASSETS / 'ablations.svg'
     svg.write_text('\n'.join(parts)+'\n')
-    cairosvg.svg2png(url=str(svg), write_to=str(svg.with_suffix('.png')), output_width=2160)
+    cairosvg.svg2png(url=str(svg), write_to=str(svg.with_suffix('.png')), output_width=1800)
 
 
 ablation_figure()

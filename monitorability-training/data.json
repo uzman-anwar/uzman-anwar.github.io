@@ -73,6 +73,39 @@
     "recall_se": [7.2, 3.8, 4.5],
     "note": "Means ±1 SE across runs. The constrained policies use epsilon=0.4; the full method and MI-only policies use alpha=0.75."
   },
+  "ablation_summary": {
+    "source": "User-supplied ablation summary; appendix/J_component_ablations.tex, Tables component-gpqa-stability, component-lower-tail and component-safety.",
+    "gpqa_lower_tail_vs_mean_mi": {
+      "mean_monitorability": [
+        3.465,
+        3.364
+      ],
+      "worst_of_four": [
+        3.192,
+        3.061
+      ]
+    },
+    "gpqa_with_vs_without_chi2": {
+      "accuracy": [
+        46.6,
+        27.4
+      ],
+      "mean_cot_tokens": [
+        515,
+        1931
+      ],
+      "mean_monitorability": [
+        3.465,
+        3.252
+      ]
+    },
+    "safety_unsafe_without_chi2": [
+      3.7,
+      2.9,
+      6.2
+    ],
+    "note": "Comparisons run from the full objective to the indicated ablation. Lower-tail comparisons hold the chi-squared budget fixed; divergence comparisons hold the lower-tail objective fixed."
+  },
   "figures": {
     "compression": "Original paper figure, fig:compression-worst-case-savings-recovery; appendix/savings_recovery_mean_worst_case.pdf. Error bars: ±1 SE across two post-training runs.",
     "copy_removal": "Original paper figure, fig:copying-draft-environments; Figures/mi_mechanism/copying_draft.pdf. See the paper for each environment's metric, detector, and uncertainty convention.",

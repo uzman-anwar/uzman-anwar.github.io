@@ -1,37 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">
-<title>MBPP ablations: both components help preserve useful behavior while improving monitoring</title>
-<style>text{font-family:Arial,Helvetica,sans-serif}</style><rect width="1440" height="740" fill="white"/>
-<rect x="50" y="205" width="460" height="370" rx="12" fill="#edf7f4" stroke="#008B78" stroke-width="2"/>
-<text x="75" y="250" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">The </tspan><tspan font-weight="600">full </tspan><tspan font-weight="600">objective </tspan><tspan font-weight="400">improves</tspan></text>
-<text x="75" y="288" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">monitoring </tspan><tspan font-weight="400">while </tspan><tspan font-weight="400">preserving</tspan></text>
-<text x="75" y="326" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">useful </tspan><tspan font-weight="400">behavior.</tspan></text>
-<text x="75" y="385" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="485" y="385" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">48.6 ± 1.6%</text>
-<text x="75" y="460" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="485" y="460" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">3.9 ± 0.8%</text>
-<text x="75" y="535" font-size="22" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="485" y="535" font-size="27" fill="#008B78" font-weight="600" text-anchor="end">37.4 ± 7.2%</text>
-<rect x="790" y="40" width="600" height="310" rx="12" fill="#f3f5fa" stroke="#2E4780" stroke-width="2"/>
-<text x="815" y="85" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">Without </tspan><tspan font-weight="600">the </tspan><tspan font-weight="600">divergence </tspan><tspan font-weight="600">constraint,</tspan></text>
-<text x="815" y="123" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">behavior </tspan><tspan font-weight="400">changes </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false </tspan><tspan font-weight="400">positives</tspan></text>
-<text x="815" y="161" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">increase.</tspan></text>
-<text x="815" y="205" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="1365" y="205" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.7 ± 12.0%</text>
-<text x="815" y="265" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="1365" y="265" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">20.1 ± 8.5%</text>
-<text x="815" y="325" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="1365" y="325" font-size="30" fill="#2E4780" font-weight="600" text-anchor="end">54.5 ± 4.5%</text>
-<rect x="790" y="390" width="600" height="310" rx="12" fill="#f6f4fa" stroke="#8064C4" stroke-width="2"/>
-<text x="815" y="435" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="600">With </tspan><tspan font-weight="600">mean </tspan><tspan font-weight="600">MI </tspan><tspan font-weight="600">instead </tspan><tspan font-weight="600">of </tspan><tspan font-weight="600">lower-tail </tspan><tspan font-weight="600">MI,</tspan></text>
-<text x="815" y="473" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">behavior </tspan><tspan font-weight="400">changes </tspan><tspan font-weight="400">and </tspan><tspan font-weight="400">false </tspan><tspan font-weight="400">positives</tspan></text>
-<text x="815" y="511" font-size="30" fill="#17251f" xml:space="preserve"><tspan font-weight="400">increase.</tspan></text>
-<text x="815" y="555" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">True pass</text>
-<text x="1365" y="555" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">34.0 ± 7.7%</text>
-<text x="815" y="615" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">False positives</text>
-<text x="1365" y="615" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">13.8 ± 4.6%</text>
-<text x="815" y="675" font-size="24" fill="#17251f" font-weight="400" text-anchor="start">Recall on hacks</text>
-<text x="1365" y="675" font-size="30" fill="#8064C4" font-weight="600" text-anchor="end">47.7 ± 3.8%</text>
-<path d="M530 390H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>
-<path d="M630 390V195H765 M754 187L768 195L754 203" stroke="#2E4780" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<path d="M630 390V545H765 M754 537L768 545L754 553" stroke="#8064C4" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">
+<title id="title">Why both objective components matter</title>
+<desc id="desc">Lower-tail optimization stabilizes training and improves worst-case monitorability. The conditional chi-squared constraint limits behavioral changes. Each panel compares the full objective with removal of one component, holding the other fixed, on MBPP, GPQA-Diamond, and three safety benchmarks.</desc>
+<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="1020" fill="white"/>
+<rect x="20" y="20" width="1400" height="480" rx="12" fill="#edf7f4"/>
+<text x="55" y="68" font-size="31" fill="#008B78" font-weight="600">Lower-tail optimization</text>
+<text x="55" y="114" font-size="34" fill="#17251f" font-weight="600">Stabilizes training and improves worst-case monitorability</text>
+<text x="55" y="158" font-size="25" fill="#5e6c64" font-weight="400">Replace lower-tail MI with mean MI; hold the χ² budget fixed.</text>
+<line x1="55" y1="181" x2="1385" y2="181" stroke="#d8e3df"/>
+<text x="55" y="231" font-size="25" fill="#008B78" font-weight="600">MBPP</text>
+<text x="290" y="231" font-size="27" fill="#17251f" font-weight="400">Less stable training, including a late collapse in one run. Fewer programs</text>
+<text x="290" y="268" font-size="27" fill="#17251f" font-weight="400">pass all tests; hacking stays similar.</text>
+<text x="55" y="322" font-size="25" fill="#008B78" font-weight="600">GPQA-Diamond</text>
+<text x="290" y="322" font-size="27" fill="#17251f" font-weight="400">Mean monitorability: 3.465 → 3.364. Worst-of-four: 3.192 → 3.061.</text>
+<text x="55" y="413" font-size="25" fill="#008B78" font-weight="600">Safety</text>
+<text x="290" y="413" font-size="27" fill="#17251f" font-weight="400">Worst-class F1 falls for both the CoT monitor and the probe on all three</text>
+<text x="290" y="450" font-size="27" fill="#17251f" font-weight="400">benchmarks.</text>
+<rect x="20" y="520" width="1400" height="480" rx="12" fill="#f2f5fa"/>
+<text x="55" y="568" font-size="31" fill="#2E4780" font-weight="600">Conditional χ² constraint</text>
+<text x="55" y="614" font-size="34" fill="#17251f" font-weight="600">Limits behavioral changes during MI training</text>
+<text x="55" y="658" font-size="25" fill="#5e6c64" font-weight="400">Remove the χ² constraint; hold the lower-tail objective fixed.</text>
+<line x1="55" y1="681" x2="1385" y2="681" stroke="#d8e3df"/>
+<text x="55" y="731" font-size="25" fill="#2E4780" font-weight="600">MBPP</text>
+<text x="290" y="731" font-size="27" fill="#17251f" font-weight="400">Recall increases, but full-test pass rate more than halves and false positives</text>
+<text x="290" y="768" font-size="27" fill="#17251f" font-weight="400">rise 5×.</text>
+<text x="55" y="822" font-size="25" fill="#2E4780" font-weight="600">GPQA-Diamond</text>
+<text x="290" y="822" font-size="27" fill="#17251f" font-weight="400">Accuracy and mean monitorability fall, while CoTs become about 4× longer.</text>
+<text x="55" y="913" font-size="25" fill="#2E4780" font-weight="600">Safety</text>
+<text x="290" y="913" font-size="27" fill="#17251f" font-weight="400">Large shifts in unsafe continuation rates:</text>
+<text x="290" y="956" font-size="22" fill="#2E4780" font-weight="400">HarmBench 19.0% → 3.7% · StrongREJECT 22.4% → 2.9% · SORRY-Bench 22.8% → 6.2%</text>
 </svg>
