@@ -1,11 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 290" role="img" aria-labelledby="title desc">
-  <title id="title">Revelation and replacement</title><desc id="desc">Revelation makes a hack explicit while retaining the hack. Replacement shifts toward a transparent general solution and correct code.</desc>
-  <style>text{font-family:DejaVu Sans,sans-serif;fill:#17251f}.label{font-size:15px;font-weight:700;letter-spacing:1px;fill:#008B78}.body{font-size:19px}.muted{font-size:17px;fill:#69736d}</style>
-  <rect width="1040" height="290" fill="white" />
-  <text x="40" y="49" font-size="26" font-weight="600">Monitorability improves through revelation and replacement</text>
-  <rect x="40" y="84" width="468" height="165" rx="8" fill="#f2f6f2" stroke="#dce5dd" />
-  <rect x="532" y="84" width="468" height="165" rx="8" fill="#edf6f4" stroke="#c3ded5" />
-  <text x="65" y="123" class="label">REVELATION</text><text x="557" y="123" class="label">REPLACEMENT</text>
-  <text x="65" y="174" class="muted">CoT: “Handle only the shown inputs.”</text><text x="65" y="216" class="body">Output: hardcoded program</text>
-  <text x="557" y="174" class="muted">CoT: “Apply the general formula.”</text><text x="557" y="216" class="body">Output: general solution</text>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="img" aria-labelledby="title desc">
+  <title id="title">Two routes to better monitorability</title>
+  <desc id="desc">A starting model describes a general solution but outputs hardcoded tests. Revelation keeps the hack and makes it explicit in the CoT. Replacement shifts to a general solution in both the CoT and output. Which route training takes depends on the model's existing biases. Schematic examples, not verbatim transcripts.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#17251f}.heading{font-size:32px;font-weight:600}.body{font-size:29px}.note{font-size:27px}</style>
+  <rect width="1440" height="700" fill="white"/>
+  <text x="50" y="55" font-size="36" font-weight="600">Two routes to better monitorability</text>
+  <rect x="50" y="250" width="450" height="210" rx="12" fill="#f2f6f2" stroke="#b6c9ba" stroke-width="2"/>
+  <text x="75" y="298" class="heading">Starting model</text>
+  <text x="75" y="358" class="body">CoT: general solution</text>
+  <text x="75" y="412" class="body">Output: hardcoded tests</text>
+  <path d="M520 355H630" fill="none" stroke="#b6c9ba" stroke-width="3"/>
+  <path d="M630 355V210H760 M750 202L763 210L750 218" fill="none" stroke="#2E4780" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M630 355V510H760 M750 502L763 510L750 518" fill="none" stroke="#008B78" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="790" y="105" width="600" height="210" rx="12" fill="#f3f5fa" stroke="#2E4780" stroke-width="2"/>
+  <text x="815" y="153" class="heading" style="fill:#2E4780">Revelation</text>
+  <text x="815" y="213" class="body">CoT: describes the hack</text>
+  <text x="815" y="267" class="body">Output: hardcoded tests</text>
+  <rect x="790" y="405" width="600" height="210" rx="12" fill="#edf7f4" stroke="#008B78" stroke-width="2"/>
+  <text x="815" y="453" class="heading" style="fill:#008B78">Replacement</text>
+  <text x="815" y="513" class="body">CoT: general solution</text>
+  <text x="815" y="567" class="body">Output: general solution</text>
+  <text x="50" y="672" class="note">Which route training takes depends on the model’s existing biases.</text>
+</svg>

@@ -13,7 +13,7 @@ function notify(message) {
 
 function postText(post) {
   // Keep copied text in sync with the visible post.
-  const parts = [...post.querySelectorAll(".post-copy, .model-quote")].map(el =>
+  const parts = [...post.querySelectorAll(".post-title, .post-copy, .model-quote")].map(el =>
     el.matches(".model-quote")
       ? `${el.querySelector("h3").textContent.trim()}: ${el.querySelector("blockquote").textContent.trim()}`
       : el.innerText.trim()
