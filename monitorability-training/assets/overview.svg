@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 590" role="img" aria-labelledby="title desc">
+  <title id="title">One objective, five settings</title>
+  <desc id="desc">Three recovery settings: CoT compression, training against a monitor, and synthetic-document obfuscation. Two settings beyond recovery: safety prediction and consequential reasoning. Training uses no behavioral labels or monitor feedback.</desc>
+  <style>text{font-family:Arial,sans-serif;fill:#17251f}.small{font-size:16px;fill:#53675a}.label{font-size:14px;letter-spacing:1.4px;fill:#008B78;font-weight:700}.name{font-size:23px;font-weight:600}.model{font-size:16px;fill:#69736d}</style>
+  <rect width="1040" height="590" fill="white"/>
+  <text x="40" y="52" font-size="30" font-weight="600">One objective, five settings.</text>
+  <text x="40" y="83" class="small">Reward CoTs for being informative about the model’s own output.</text>
+  <text x="40" y="129" class="label">RECOVERING DEGRADED MONITORABILITY</text>
+  <g fill="#f1f6f2" stroke="#dce5dd"><rect x="40" y="148" width="304" height="148" rx="8"/><rect x="368" y="148" width="304" height="148" rx="8"/><rect x="696" y="148" width="304" height="148" rx="8"/></g>
+  <text x="60" y="185" class="name">CoT compression</text><text x="60" y="219" class="small">Restore omitted reasoning.</text><text x="60" y="263" class="model">GPT-OSS-120B</text>
+  <text x="388" y="185" class="name">Monitor pressure</text><text x="388" y="219" class="small">Make hidden hacks visible.</text><text x="388" y="263" class="model">Qwen2.5-7B-Instruct · MBPP</text>
+  <text x="716" y="185" class="name">Synthetic documents</text><text x="716" y="219" class="small">Undo learned concealment.</text><text x="716" y="263" class="model">GPT-OSS-120B · Haskins</text>
+  <text x="40" y="340" class="label">BEYOND RECOVERY</text>
+  <g fill="#edf6f4" stroke="#c3ded5"><rect x="40" y="360" width="468" height="148" rx="8"/><rect x="532" y="360" width="468" height="148" rx="8"/></g>
+  <text x="60" y="398" class="name">Predicting unsafe behavior</text><text x="60" y="431" class="small">Better CoT monitors and activation probes.</text><text x="60" y="475" class="model">DeepSeek-R1-Distill-Qwen-7B</text>
+  <text x="552" y="398" class="name">Consequential reasoning</text><text x="552" y="431" class="small">More CoTs contain consequential steps.</text><text x="552" y="475" class="model">GPT-OSS-20B / 120B · SCRUPLES / GPQA</text>
+  <text x="520" y="552" text-anchor="middle" font-size="18" fill="#008B78">No behavioral labels. No monitor feedback.</text>
+</svg>

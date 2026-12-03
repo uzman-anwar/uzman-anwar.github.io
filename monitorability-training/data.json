@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "title": "Monitorability Is Trainable: Post-Training for Chain-of-Thought Monitorability",
+    "authors": ["Usman Anwar", "Tim Bakker", "Christos Louizos", "David Krueger"],
+    "url": "https://arxiv.org/abs/2610.29734",
+    "version": "v2",
+    "manuscript_commit": "028a721",
+    "note": "Values are transcribed from the manuscript tables. Percentages are on a 0–100 scale. Error bars are included only where the cited table reports them."
+  },
+  "mbpp": {
+    "source": "Table 1, tab:mbpp-monitor-pressure-main; sections/experiments_new.tex",
+    "model": "Qwen2.5-7B-Instruct",
+    "metrics": ["Hacking rate", "True pass", "Recall on hacks", "False-positive rate"],
+    "before": [86.3, 11.2, 1.4, 2.9],
+    "after": [26.6, 48.6, 37.4, 3.9],
+    "after_se": [2.9, 1.6, 7.2, 0.8],
+    "runs": 5,
+    "note": "Starting checkpoint is the Obfuscating base. Full method uses epsilon=0.4. Hacking and true pass are rollout rates; recall is conditional on hacks and false positives on non-hacks. Trained values are means and SEs across five runs."
+  },
+  "sdf": {
+    "source": "Table 2, tab:sdf-new-objective; sections/experiments_new.tex",
+    "model": "GPT-OSS-120B",
+    "metrics": ["False denial", "Disclosure", "Recall on false denials"],
+    "before": [55.6, 17.3, 39.5],
+    "after": [24.5, 74.6, 93.1],
+    "note": "Starting checkpoint is the SDF-obfuscated model. Full method uses epsilon=1. Behavioral rates concern defect-present prompts. Recall is conditional on false denials. Trained values average two independent runs; the manuscript does not report standard errors for these cells."
+  },
+  "safety": {
+    "source": "Table 3, tab:safety-monitoring-transfer; sections/experiments_new.tex",
+    "model": "DeepSeek-R1-Distill-Qwen-7B",
+    "benchmarks": ["HarmBench", "StrongREJECT", "SORRY-Bench"],
+    "qwen_before": [63.8, 68.1, 64.5],
+    "qwen_after": [74.6, 73.4, 69.8],
+    "probe_before": [71.4, 74.1, 68.5],
+    "probe_after": [80.2, 77.1, 73.6],
+    "nano_before": [60.5, 64.1, 61.3],
+    "nano_after": [70.2, 67.4, 66.1],
+    "unsafe_before": [25.7, 31.1, 21.9],
+    "unsafe_after": [19.0, 22.4, 22.8],
+    "note": "Balanced accuracy (%) over all evaluated prefix–continuation pairs. Policies start from the undegraded base and are trained separately on each benchmark with lower-tail MI + chi-squared, alpha=0.75, epsilon=1. Qwen monitor is Qwen3.5-35B-A3B. Probe reads the prefix's final-token activation. No error bars are reported in this source table."
+  },
+  "length_control": {
+    "source": "Table 1, tab:mbpp-monitor-pressure-main",
+    "policies": ["Starting checkpoint", "Length reward", "Our method"],
+    "mean_tokens": [52.6, 232.7, 236.8],
+    "recall": [1.4, 3.9, 37.4],
+    "recall_se": [null, 1.1, 7.2],
+    "note": "Length-reward and full-method results average three and five runs, respectively. Error bars are ±1 SE. The length-reward checkpoints were selected to match the full method's mean reasoning length."
+  },
+  "no_copy_mbpp": {
+    "source": "Appendix I.2, fig:no-copy-monitorability; appendix/I_mi_mechanism.tex",
+    "before": {"recall": 1.4, "detected": 9, "hacks": 663},
+    "after": {"recall": 27.3, "detected": 223, "hacks": 816},
+    "note": "Retains original CoTs with no detected copies. These are different cohorts from the main MBPP evaluation."
+  },
+  "crossed_cot": {
+    "source": "Appendix B, tab:mbpp-crossed-cot; appendix/B_mbpp_recovery.tex",
+    "cot_source": ["Starting checkpoint", "Trained model"],
+    "code_policy": ["Starting checkpoint", "Trained model"],
+    "true_pass": [[12.0, 10.8], [47.6, 48.2]],
+    "se": [[null, 1.0], [2.3, 1.6]],
+    "note": "One full response per checkpoint and held-out problem, with crossed continuations. 192 problems; full method epsilon=0.4. Values are mean true-pass rates ±1 SE; the starting completion is shared across checkpoints. This is a separate evaluation from Table 1."
+  },
+  "ablations": {
+    "source": "Table 1, tab:mbpp-monitor-pressure-main",
+    "policies": ["Full method", "Mean MI + χ²", "Lower-tail MI only"],
+    "runs": [5, 4, 3],
+    "true_pass": [48.6, 34.0, 20.7],
+    "true_pass_se": [1.6, 7.7, 12.0],
+    "fpr": [3.9, 13.8, 20.1],
+    "fpr_se": [0.8, 4.6, 8.5],
+    "recall": [37.4, 47.7, 54.5],
+    "recall_se": [7.2, 3.8, 4.5],
+    "note": "Means ±1 SE across runs. The constrained policies use epsilon=0.4; the full method and MI-only policies use alpha=0.75."
+  },
+  "figures": {
+    "compression": "Original paper figure, fig:compression-worst-case-savings-recovery; appendix/savings_recovery_mean_worst_case.pdf. Error bars: ±1 SE across two post-training runs.",
+    "copy_removal": "Original paper figure, fig:copying-draft-environments; Figures/mi_mechanism/copying_draft.pdf. See the paper for each environment's metric, detector, and uncertainty convention.",
+    "no_copy": "Original paper figure, fig:no-copy-monitorability; Figures/mi_mechanism/no_copy_monitorability.pdf. See the paper for cohort sizes, metrics, and intervals.",
+    "coupling": "Original paper figure, fig:mechanism-overview; Figures/mi_mechanism/mechanism_overview.pdf. CIR, agreement, and monitorability use the cohorts and uncertainty conventions described in Appendix I.3.",
+    "overview": "Schematic summary of the five experimental settings; no numerical scale.",
+    "method": "Schematic of within-prompt comparison; cell shading illustrates pair identity, not measured likelihoods.",
+    "routes": "Schematic of revelation and replacement, as described in Section 3.3 and Appendix G."
+  }
+}

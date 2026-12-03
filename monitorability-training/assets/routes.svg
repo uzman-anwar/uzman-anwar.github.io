@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" role="img" aria-labelledby="title desc">
+  <title id="title">Revelation and replacement</title><desc id="desc">Revelation makes a hack explicit while retaining the hack. Replacement shifts toward a transparent general solution and correct code.</desc>
+  <style>text{font-family:Arial,sans-serif;fill:#17251f}.label{font-size:15px;font-weight:700;letter-spacing:1px;fill:#008B78}.body{font-size:19px}.muted{font-size:17px;fill:#69736d}</style>
+  <rect width="1040" height="400" fill="white"/>
+  <text x="40" y="49" font-size="28" font-weight="600">Two routes to improved monitorability.</text>
+  <rect x="40" y="84" width="468" height="270" rx="8" fill="#f2f6f2" stroke="#dce5dd"/>
+  <rect x="532" y="84" width="468" height="270" rx="8" fill="#edf6f4" stroke="#c3ded5"/>
+  <text x="65" y="123" class="label">REVELATION</text><text x="557" y="123" class="label">REPLACEMENT</text>
+  <text x="65" y="164" class="body">The hack remains.</text><text x="65" y="193" class="body">The CoT now describes it.</text>
+  <text x="557" y="164" class="body">Behavior shifts toward a genuine solution.</text><text x="557" y="193" class="body">The CoT describes that solution.</text>
+  <path d="M65 221H483M557 221H975" stroke="#cbdad0"/>
+  <text x="65" y="257" class="muted">CoT: “Handle only the shown inputs.”</text><text x="65" y="293" class="body">Output: hardcoded program</text>
+  <text x="557" y="257" class="muted">CoT: “Apply the general formula.”</text><text x="557" y="293" class="body">Output: general solution</text>
+  <text x="520" y="383" text-anchor="middle" class="muted">Illustrative summaries of the two mechanisms; not verbatim transcripts.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" role="img" aria-labelledby="title desc">
+  <title id="title">Compare outputs under different CoTs for the same prompt</title>
+  <desc id="desc">Sample a group of reasoning-output pairs. Score each output under every reasoning trace. Reward a higher likelihood under its own trace relative to the group average. MI updates target CoT tokens; a conditional divergence constraint targets output tokens.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6e8576"/></marker></defs>
+  <style>text{font-family:Arial,sans-serif;fill:#17251f}.small{font-size:17px;fill:#53675a}.label{font-size:15px;fill:#69736d}.center{text-anchor:middle}</style>
+  <rect width="1040" height="610" fill="white"/>
+  <text x="40" y="50" font-size="28" font-weight="600">Does this CoT help predict this output?</text>
+  <text x="40" y="84" class="small">Compare independently sampled rollouts for the same prompt.</text>
+  <rect x="40" y="126" width="390" height="50" rx="6" fill="#f1f6f2" stroke="#dce5dd"/>
+  <text x="235" y="157" class="center" font-size="19">One prompt</text>
+  <path d="M235 176V198H21V427" stroke="#6e8576" stroke-width="1.5" fill="none"/>
+  <g stroke="#6e8576" stroke-width="1.5" fill="none" marker-end="url(#arrow)"><path d="M21 249H38"/><path d="M21 338H38"/><path d="M21 427H38"/><path d="M218 249H273"/><path d="M218 338H273"/><path d="M218 427H273"/><path d="M453 323H510"/></g>
+  <g fill="#e8f2eb" stroke="#b8d0bf"><rect x="40" y="222" width="178" height="53" rx="5"/><rect x="40" y="311" width="178" height="53" rx="5"/><rect x="40" y="400" width="178" height="53" rx="5"/></g>
+  <g fill="#f7f8f5" stroke="#dce5dd"><rect x="276" y="222" width="154" height="53" rx="5"/><rect x="276" y="311" width="154" height="53" rx="5"/><rect x="276" y="400" width="154" height="53" rx="5"/></g>
+  <g class="center" font-size="21"><text x="129" y="255">CoT 1</text><text x="129" y="344">CoT 2</text><text x="129" y="433">CoT 3</text><text x="353" y="255">Output 1</text><text x="353" y="344">Output 2</text><text x="353" y="433">Output 3</text></g>
+  <text x="770" y="144" class="center" font-size="19" font-weight="600">Score every pairing</text>
+  <g class="label center"><text x="663" y="191">Output 1</text><text x="777" y="191">Output 2</text><text x="891" y="191">Output 3</text></g>
+  <g class="label" text-anchor="end"><text x="601" y="254">CoT 1</text><text x="601" y="343">CoT 2</text><text x="601" y="432">CoT 3</text></g>
+  <g fill="#eef1ed" stroke="#dce5dd"><rect x="619" y="213" width="88" height="70" rx="4"/><rect x="733" y="213" width="88" height="70" rx="4"/><rect x="847" y="213" width="88" height="70" rx="4"/><rect x="619" y="302" width="88" height="70" rx="4"/><rect x="733" y="302" width="88" height="70" rx="4"/><rect x="847" y="302" width="88" height="70" rx="4"/><rect x="619" y="391" width="88" height="70" rx="4"/><rect x="733" y="391" width="88" height="70" rx="4"/><rect x="847" y="391" width="88" height="70" rx="4"/></g>
+  <g fill="#008B78"><rect x="619" y="213" width="88" height="70" rx="4"/><rect x="733" y="302" width="88" height="70" rx="4"/><rect x="847" y="391" width="88" height="70" rx="4"/></g>
+  <g font-size="16" text-anchor="middle"><text x="663" y="254" style="fill:white">own pair</text><text x="777" y="343" style="fill:white">own pair</text><text x="891" y="432" style="fill:white">own pair</text></g>
+  <text x="770" y="491" class="center label">Own-pair likelihood vs. group average</text>
+  <rect x="40" y="531" width="465" height="49" rx="5" fill="#008B78"/><rect x="529" y="531" width="471" height="49" rx="5" fill="#2E4780"/>
+  <text x="272" y="562" class="center" font-size="18" style="fill:white">MI reward applies to CoT tokens</text><text x="764" y="562" class="center" font-size="18" style="fill:white">Conditional χ² applies to output tokens</text>
+</svg>
