@@ -28,6 +28,36 @@ plt.rcParams.update({
 })
 
 
+def objective_figure():
+    """Equations from sections/02_method.tex: MI target and constrained objective."""
+    fig = plt.figure(figsize=(12, 6.8))
+    fig.text(.055, .91, "Preserve information for unknown monitoring tasks",
+             fontsize=21, weight="semibold")
+    fig.text(.5, .75, r"$\max_{\theta}\ I_{\pi_\theta}(O;Z\mid X)$",
+             ha="center", fontsize=35, color=TRAINED)
+    fig.text(.5, .64, "X: prompt     Z: chain of thought     O: output",
+             ha="center", fontsize=16, color=MUTED)
+    fig.add_artist(plt.Line2D([.055, .945], [.56, .56],
+                            transform=fig.transFigure, color="#dce5dd", lw=1))
+    fig.text(.055, .49, "OUR POST-TRAINING OBJECTIVE", fontsize=13,
+             weight="semibold", color=TRAINED)
+    fig.text(.5, .37,
+             r"$\max_{\theta}\ \mathrm{LCVaR}_{0.75}(r^{\mathrm{MI}}_{\theta})$",
+             ha="center", fontsize=30)
+    fig.text(.5, .25,
+             r"$\mathrm{subject\ to}\quad\mathcal{D}^{\mathrm{cond}}_{\chi^2}"
+             r"(\pi_\theta\Vert\pi_{\mathrm{ref}})\leq\epsilon$",
+             ha="center", fontsize=26)
+    fig.text(.5, .105, "Improve the least informative CoTs. Limit conditional output drift.",
+             ha="center", fontsize=17, color=TRAINED)
+    for extension in ["svg", "png"]:
+        fig.savefig(ASSETS / f"objective.{extension}", dpi=170)
+    plt.close(fig)
+
+
+objective_figure()
+
+
 def axes_style(ax, maximum=100):
     ax.set_ylim(0, maximum)
     ax.set_axisbelow(True)

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Monitorability Is Trainable</title>
+  <desc id="desc">Post-Training for Chain-of-Thought Monitorability. Usman Anwar, Tim Bakker, Christos Louizos, and David Krueger. No behavioral labels or monitor feedback.</desc>
+  <rect width="1200" height="630" fill="#f4f4ed"/>
+  <rect x="0" y="0" width="16" height="630" fill="#008B78"/>
+  <text x="76" y="76" font-family="Arial,sans-serif" font-size="19" letter-spacing="3" fill="#008B78">NEW PAPER · ARXIV:2610.29734</text>
+  <g font-family="Georgia,serif" font-size="88" fill="#17251f"><text x="70" y="200">Monitorability</text><text x="70" y="300" font-style="italic" fill="#008B78">Is Trainable.</text></g>
+  <text x="76" y="358" font-family="Arial,sans-serif" font-size="28" fill="#42584d">Post-Training for Chain-of-Thought Monitorability</text>
+  <path d="M76 405H1124" stroke="#cbd7cc"/>
+  <text x="76" y="454" font-family="Arial,sans-serif" font-size="23" fill="#17251f">Usman Anwar* · Tim Bakker* · Christos Louizos · David Krueger</text>
+  <text x="76" y="487" font-family="Arial,sans-serif" font-size="17" fill="#69736d">* Equal contribution</text>
+  <text x="76" y="564" font-family="Arial,sans-serif" font-size="24" fill="#008B78">No behavioral labels. No monitor feedback.</text>
+</svg>

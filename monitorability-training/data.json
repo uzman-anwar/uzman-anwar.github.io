@@ -78,7 +78,8 @@
     "copy_removal": "Original paper figure, fig:copying-draft-environments; Figures/mi_mechanism/copying_draft.pdf. See the paper for each environment's metric, detector, and uncertainty convention.",
     "no_copy": "Original paper figure, fig:no-copy-monitorability; Figures/mi_mechanism/no_copy_monitorability.pdf. See the paper for cohort sizes, metrics, and intervals.",
     "coupling": "Original paper figure, fig:mechanism-overview; Figures/mi_mechanism/mechanism_overview.pdf. CIR, agreement, and monitorability use the cohorts and uncertainty conventions described in Appendix I.3.",
-    "overview": "Schematic summary of the five experimental settings; no numerical scale.",
+    "overview": "Summary of manuscript results: compression recovery, MBPP, Haskins, safety monitoring, and consequential reasoning.",
+    "objective": "MI target and constrained lower-tail objective from sections/02_method.tex.",
     "method": "Schematic of within-prompt comparison; cell shading illustrates pair identity, not measured likelihoods.",
     "routes": "Schematic of revelation and replacement, as described in Section 3.3 and Appendix G."
   }

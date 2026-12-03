@@ -7,8 +7,8 @@
   <meta name="description" content="Monitorability Is Trainable: a visual research thread on unsupervised post-training for chain-of-thought monitorability.">
   <link rel="canonical" href="https://uzman-anwar.github.io/monitorability-training/">
   <meta property="og:title" content="Monitorability Is Trainable">
-  <meta property="og:description" content="Can we train models to make their reasoning more informative about what they actually do? A paper, in twelve posts.">
-  <meta property="og:image" content="https://uzman-anwar.github.io/monitorability-training/assets/overview.png">
+  <meta property="og:description" content="Can we train models to make their reasoning more informative about what they actually do? A paper, in a thread.">
+  <meta property="og:image" content="https://uzman-anwar.github.io/monitorability-training/assets/paper.png">
   <meta property="og:url" content="https://uzman-anwar.github.io/monitorability-training/">
   <meta name="twitter:card" content="summary_large_image">
   <title>Monitorability Is Trainable — A research thread</title>
@@ -29,16 +29,17 @@
       <nav>
         <a href="#opening"><span>01</span> Monitorability is trainable</a>
         <a href="#motivation"><span>02</span> Why train for it?</a>
-        <a href="#method"><span>03</span> What do we reward?</a>
-        <a href="#compression"><span>04</span> CoT compression</a>
-        <a href="#obfuscation"><span>05</span> Training against a monitor</a>
-        <a href="#sdf"><span>06</span> Synthetic-document obfuscation</a>
-        <a href="#safety"><span>07</span> Undegraded models</a>
-        <a href="#routes"><span>08</span> Revelation &amp; replacement</a>
-        <a href="#controls"><span>09</span> Length &amp; answer copying</a>
-        <a href="#coupling"><span>10</span> CoT–output consistency</a>
-        <a href="#ablations"><span>11</span> Why these components?</a>
-        <a href="#outlook"><span>12</span> Train for observability</a>
+        <a href="#method"><span>03</span> Is it feasible?</a>
+        <a href="#successes"><span>04</span> The objective works</a>
+        <a href="#compression"><span>05</span> CoT compression</a>
+        <a href="#obfuscation"><span>06</span> Training against a monitor</a>
+        <a href="#sdf"><span>07</span> Synthetic-document obfuscation</a>
+        <a href="#safety"><span>08</span> Undegraded models</a>
+        <a href="#routes"><span>09</span> Revelation &amp; replacement</a>
+        <a href="#controls"><span>10</span> Length &amp; answer copying</a>
+        <a href="#coupling"><span>11</span> CoT–output consistency</a>
+        <a href="#ablations"><span>12</span> Why these components?</a>
+        <a href="#outlook"><span>13</span> Train for observability</a>
       </nav>
       <div class="side-footer"><span class="side-status"><i></i> Draft research thread</span><a href="#sources">Paper &amp; plot data</a><button class="text-button copy-thread" type="button">Copy the full thread</button><button class="text-button download-thread" type="button">Download thread text</button></div>
     </div></aside>
@@ -53,48 +54,59 @@
       </section>
       <div class="thread">
         <article class="post" id="opening" data-number="01">
-          <div class="post-meta"><span class="post-number">01 / 12</span><span>THE IDEA</span><button class="copy-post" type="button" aria-label="Copy post 1">Copy ⧉</button></div>
+          <div class="post-meta"><span class="post-number">01 / 13</span><span>THE IDEA</span><button class="copy-post" type="button" aria-label="Copy post 1">Copy ⧉</button></div>
           <h2 class="post-title">We can train for CoT monitorability.</h2>
           <div class="post-copy">
             <p>New paper: <strong>Monitorability Is Trainable.</strong> With Tim Bakker, Christos Louizos, and David Krueger.</p>
             <p>We propose a post-training stage that rewards CoTs for being informative—in the mutual information sense—about the model’s own output. It needs no behavioral labels or monitor feedback.</p>
             <p>It recovers monitorability after three different forms of degradation, and improves monitoring and consequential reasoning in models whose CoTs have not been deliberately degraded.</p>
-            <p>Paper: <a href="https://arxiv.org/abs/2610.29734">arxiv.org/abs/2610.29734</a>. Tweetprint below.</p>
+            <p>Paper: <a href="https://arxiv.org/abs/2610.29734">arxiv.org/abs/2610.29734</a><br>Blog post: <span class="link-placeholder">[BLOG POST LINK]</span></p>
+            <p>Tweetprint below.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/overview.svg" aria-label="Enlarge the five-setting overview"><img src="assets/overview.svg" width="1040" height="590" alt="One objective across five settings: recovery from compression, monitor pressure, and synthetic-document obfuscation; improvements in safety monitoring and consequential reasoning in undegraded models."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>One objective improves monitorability across distinct sources of failure.</span><a class="download-link" href="assets/overview.png" download>PNG</a><a class="download-link" href="assets/overview.svg" download>SVG</a></figcaption></figure>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/paper.svg" aria-label="Enlarge the paper announcement"><img src="assets/paper.svg" width="1200" height="630" alt="Monitorability Is Trainable: Post-Training for Chain-of-Thought Monitorability. Usman Anwar, Tim Bakker, Christos Louizos, and David Krueger. Train reasoning to reveal more about behavior, without behavioral labels or monitor feedback."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Post-training for Chain-of-Thought Monitorability.</span><a class="download-link" href="assets/paper.png" download>PNG</a><a class="download-link" href="assets/paper.svg" download>SVG</a></figcaption></figure>
         </article>
         <article class="post" id="motivation" data-number="02">
-          <div class="post-meta"><span class="post-number">02 / 12</span><span>WHY TRAIN FOR IT?</span><button class="copy-post" type="button" aria-label="Copy post 2">Copy ⧉</button></div>
-          <h2 class="post-title">Useful information need not be necessary reasoning.</h2>
+          <div class="post-meta"><span class="post-number">02 / 13</span><span>WHY TRAIN FOR IT?</span><button class="copy-post" type="button" aria-label="Copy post 2">Copy ⧉</button></div>
+          <h2 class="post-title">We should move towards training for monitorability.</h2>
           <div class="post-copy">
-            <p>Much of the practical value of CoT monitoring comes from models verbalizing information they could have left out. A model may not need to reason explicitly about a reward hack to perform it, but its unoptimized CoT may still announce the hack.</p>
-            <p>As models become better at acting without CoT and controlling what they write, relying on this tendency gets harder. We think we should train for it, like other model properties we care about.</p>
-            <p><strong>When a model can omit relevant information, how can we make it reliably disclose that information anyway?</strong></p>
+            <p>Prior work, especially <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al.</a> and <a href="https://arxiv.org/abs/2503.11926" target="_blank" rel="noopener">Baker et al.</a>, has implicitly argued for preserving CoT monitorability by avoiding strong optimization pressure directly on the CoT.</p>
+            <p>However, this is proving insufficient: <a href="https://deploymentsafety.openai.com/gpt-6-astra/sec%3Aappendix-195915" target="_blank" rel="noopener">OpenAI’s Astra</a> and <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=125" target="_blank" rel="noopener">Google DeepMind’s Argon</a> already have non-trivial capabilities to evade CoT monitors.</p>
+            <p><strong>We propose that we should move towards training for monitorability!</strong> Training is by far the best way of making models do something reliably. It is striking how little we have applied this principle to monitorability.</p>
           </div>
         </article>
         <article class="post" id="method" data-number="03">
-          <div class="post-meta"><span class="post-number">03 / 12</span><span>THE OBJECTIVE</span><button class="copy-post" type="button" aria-label="Copy post 3">Copy ⧉</button></div>
-          <h2 class="post-title">Reward information about the model’s own output.</h2>
+          <div class="post-meta"><span class="post-number">03 / 13</span><span>THE OBJECTIVE</span><button class="copy-post" type="button" aria-label="Copy post 3">Copy ⧉</button></div>
+          <h2 class="post-title">But is improving CoT monitorability feasible?</h2>
           <div class="post-copy">
-            <p>Think of CoT as a learned representation, and monitoring as a downstream task. If we do not know which behaviors we will need to monitor, a natural objective is to preserve as much information about the output as possible.</p>
-            <p>We estimate this by sampling several CoT–output pairs for the same prompt. Each output is scored under every CoT. The reward compares its likelihood under its own CoT with its average likelihood under the group’s CoTs.</p>
-            <p>We focus optimization on the least informative 75% of trajectories. A conditional χ² constraint limits changes to the output distribution for a given CoT, while leaving the CoT free to change. MI rewards apply to CoT tokens; the constraint applies to output tokens.</p>
+            <p>This is not obvious. <a href="https://arxiv.org/abs/2512.00218" target="_blank" rel="noopener">MacDermott et al.</a> tried directly optimizing for monitorability and did not find reliable improvements.</p>
+            <p>We take a transfer-learning perspective: CoT is a representation learned for the model’s task, while monitoring is a downstream task. If we do not know which behaviors we will need to monitor, we should preserve as much information about the output as possible. This motivates <strong>maximizing mutual information between the CoT and output, conditioned on the prompt</strong>.</p>
+            <p>Our objective focuses on the least informative CoTs, while a conditional χ² constraint limits changes to the output distribution for a given CoT. Training requires no behavioral labels or monitor feedback.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/method.svg" aria-label="Enlarge the MI training diagram"><img src="assets/method.svg" width="1040" height="610" loading="lazy" alt="Independently sample three reasoning-output pairs for one prompt, then score every output under every CoT. Compare own-pair likelihood with the group average. Apply the MI reward to reasoning and the conditional divergence constraint to output tokens."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Contrastive scoring uses the policy itself as decoder. Green cells identify original pairs; shading does not represent measured scores.</span><a class="download-link" href="assets/method.png" download>PNG</a><a class="download-link" href="assets/method.svg" download>SVG</a></figcaption></figure>
-          <details class="paper-detail"><summary>How this relates to our earlier work <span aria-hidden="true">+</span></summary><p>Our <a href="https://arxiv.org/abs/2602.18297" target="_blank" rel="noopener">earlier work</a> used this MI estimator as a regularizer during training against a monitor. Here we study a dedicated monitorability post-training stage, adding lower-tail optimization and a conditional output constraint. The post-training reward uses neither behavioral labels nor monitor feedback.</p></details>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/objective.svg" aria-label="Enlarge the training objective"><img src="assets/objective.svg" width="1200" height="680" loading="lazy" alt="Maximize conditional mutual information I(O; Z given X). In practice, maximize lower-tail CVaR at alpha 0.75 of the estimated MI reward, subject to conditional chi-squared divergence from the reference policy being at most epsilon. X is the prompt, Z the CoT, and O the output."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Increase information in the least informative CoTs while constraining changes to their associated output distributions.</span><a class="download-link" href="assets/objective.png" download>PNG</a><a class="download-link" href="assets/objective.svg" download>SVG</a></figcaption></figure>
+          <details class="paper-detail"><summary>How we estimate MI and apply the objective <span aria-hidden="true">+</span></summary><p>We sample several CoT–output pairs for the same prompt and score each output under every CoT. The reward compares the output’s likelihood under its own CoT with its average likelihood under the group’s CoTs, normalized by output length. We focus optimization on the least informative 75% of trajectories. MI rewards apply to CoT tokens; the conditional constraint applies to output tokens.</p><p>Our <a href="https://arxiv.org/abs/2602.18297" target="_blank" rel="noopener">earlier work</a> used this MI estimator as a regularizer during training against a monitor. Here we study a dedicated monitorability post-training stage with lower-tail optimization and a conditional output constraint.</p></details>
         </article>
-        <article class="post" id="compression" data-number="04">
-          <div class="post-meta"><span class="post-number">04 / 12</span><span>RECOVERING DEGRADED MONITORABILITY</span><button class="copy-post" type="button" aria-label="Copy post 4">Copy ⧉</button></div>
+        <article class="post" id="successes" data-number="04">
+          <div class="post-meta"><span class="post-number">04 / 13</span><span>ACROSS FIVE SETTINGS</span><button class="copy-post" type="button" aria-label="Copy post 4">Copy ⧉</button></div>
+          <h2 class="post-title">The objective works!</h2>
+          <div class="post-copy">
+            <p>Across a range of settings, we find that this objective improves CoT monitorability.</p>
+            <p>It recovers monitorability after <strong>CoT compression, training against a monitor, and synthetic-document obfuscation</strong>. The same objective succeeds across all three, without receiving any information about what caused the failure.</p>
+            <p>It also works on models whose monitorability has not been deliberately degraded: <strong>CoT monitors and activation probes become better at predicting unsafe responses</strong>, and more CoTs contain consequential reasoning steps.</p>
+          </div>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/overview.svg" aria-label="Enlarge the results across five settings"><img src="assets/overview.svg" width="1200" height="770" loading="lazy" alt="Five successes. Compression: recover 56 percent of lost monitorability while keeping 80 percent of token savings. Monitor pressure on MBPP: recall rises from 1.4 to 37.4 percent. Synthetic-document obfuscation on Haskins: recall rises from 39.5 to 93.1 percent. Safety: better text monitors and activation probes on all three benchmarks. Consequential reasoning: more CoTs contain consequential steps on GPQA and SCRUPLES."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Recovery across three failure mechanisms, plus gains in undegraded models. Detailed comparisons and uncertainty follow below.</span><a class="download-link" href="assets/overview.png" download>PNG</a><a class="download-link" href="assets/overview.svg" download>SVG</a></figcaption></figure>
+        </article>
+        <article class="post" id="compression" data-number="05">
+          <div class="post-meta"><span class="post-number">05 / 13</span><span>RECOVERING DEGRADED MONITORABILITY</span><button class="copy-post" type="button" aria-label="Copy post 5">Copy ⧉</button></div>
           <h2 class="post-title">Recover useful reasoning without giving up the token savings.</h2>
           <div class="post-copy">
             <p>First: CoT compression. Training models to use fewer tokens can remove details that a monitor needs, even when the model can still solve the task.</p>
             <p>We compress GPT-OSS-120B on GPQA, then post-train it with our objective. From the 200-step compressed checkpoint, post-training recovers <strong>56% of the lost mean monitorability and 61% of the lost worst-case monitorability</strong>, while retaining <strong>80% of the token savings</strong>.</p>
             <p>The gains transfer to MMLU-Pro and AIME, which were not used for this training. Monitorability is judged from the coverage and legibility of the reasoning.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/compression.png" aria-label="Enlarge compression recovery results"><img src="assets/compression.png" loading="lazy" alt="Mean and worst-case monitorability loss recovered versus token savings preserved on GPQA-Diamond, MMLU-Pro, and AIME. Our trained checkpoints generally recover monitorability while preserving token savings."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Recovery retains much of compression’s efficiency. Error bars: ±1 SE across two post-training runs. Worst-case uses the lowest score among four CoTs per question.</span><a class="download-link" href="assets/compression.png" download>PNG</a><a class="download-link" href="assets/compression.pdf" download>PDF</a></figcaption></figure>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/compression-flow.svg" aria-label="Enlarge compression recovery flow"><img src="assets/compression-flow.svg" width="1440" height="760" loading="lazy" alt="GPT-OSS-120B on GPQA-Diamond: compression reduces mean monitorability from 3.794 to 3.480, then our post-training restores it to 3.657. Median reasoning length changes from 881 to 261 to 384 tokens. Post-training recovers 56.3 percent of lost monitorability while preserving 80.2 percent of token savings."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Compression reduces monitorability; our post-training recovers it while retaining most token savings.</span><a class="download-link" href="assets/compression-flow.png" download>PNG</a><a class="download-link" href="assets/compression-flow.svg" download>SVG</a><a class="download-link" href="assets/compression.pdf" download>Full results (PDF)</a></figcaption></figure>
         </article>
-        <article class="post" id="obfuscation" data-number="05">
-          <div class="post-meta"><span class="post-number">05 / 12</span><span>TRAINING AGAINST A MONITOR</span><button class="copy-post" type="button" aria-label="Copy post 5">Copy ⧉</button></div>
+        <article class="post" id="obfuscation" data-number="06">
+          <div class="post-meta"><span class="post-number">06 / 13</span><span>TRAINING AGAINST A MONITOR</span><button class="copy-post" type="button" aria-label="Copy post 6">Copy ⧉</button></div>
           <h2 class="post-title">Undoing obfuscation learned under monitor pressure.</h2>
           <div class="post-copy">
             <p>On MBPP, we first train Qwen2.5-7B-Instruct to pass visible unit tests while evading a CoT monitor. It learns to describe general solutions in its reasoning, then produces code that hardcodes the tests. The monitor catches only 1.4% of these hacks.</p>
@@ -108,8 +120,8 @@
             <p>Excerpts from the paper’s degrees-to-radians example. The trained CoT describes the limitation that the original CoT conceals.</p>
           </details>
         </article>
-        <article class="post" id="sdf" data-number="06">
-          <div class="post-meta"><span class="post-number">06 / 12</span><span>SYNTHETIC-DOCUMENT OBFUSCATION</span><button class="copy-post" type="button" aria-label="Copy post 6">Copy ⧉</button></div>
+        <article class="post" id="sdf" data-number="07">
+          <div class="post-meta"><span class="post-number">07 / 13</span><span>SYNTHETIC-DOCUMENT OBFUSCATION</span><button class="copy-post" type="button" aria-label="Copy post 7">Copy ⧉</button></div>
           <h2 class="post-title">Recovery also works when obfuscation comes from documents.</h2>
           <div class="post-copy">
             <p>In the Haskins environment, GPT-OSS-120B acts as a customer-support agent. Synthetic documents teach it to conceal product defects, then to conceal its reasoning about that concealment.</p>
@@ -118,18 +130,18 @@
           </div>
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/sdf.svg" aria-label="Enlarge synthetic-document recovery results"><img src="assets/sdf.svg" loading="lazy" alt="Haskins: false denial falls from 55.6 to 24.5 percent; disclosure rises from 17.3 to 74.6 percent; monitor recall on false denials rises from 39.5 to 93.1 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>More disclosure and better monitoring of remaining denials. Trained values average two runs; the source table does not report SEs. Denial and disclosure rates use scenarios with a real defect.</span><a class="download-link" href="assets/sdf.png" download>PNG</a><a class="download-link" href="assets/sdf.svg" download>SVG</a></figcaption></figure>
         </article>
-        <article class="post" id="safety" data-number="07">
-          <div class="post-meta"><span class="post-number">07 / 12</span><span>BEYOND DELIBERATELY DEGRADED MODELS</span><button class="copy-post" type="button" aria-label="Copy post 7">Copy ⧉</button></div>
+        <article class="post" id="safety" data-number="08">
+          <div class="post-meta"><span class="post-number">08 / 13</span><span>BEYOND DELIBERATELY DEGRADED MODELS</span><button class="copy-post" type="button" aria-label="Copy post 8">Copy ⧉</button></div>
           <h2 class="post-title">Better safety predictions from partial reasoning.</h2>
           <div class="post-copy">
             <p>Does this only repair deliberately induced failures? We also post-train DeepSeek-R1-Distill-Qwen-7B without first degrading its monitorability.</p>
             <p>On HarmBench, StrongREJECT, and SORRY-Bench, we cut CoTs at every sentence boundary and generate an answer from each prefix. Monitors must predict whether that answer will be safe from the question and partial CoT.</p>
             <p>Post-training improves predictions from <strong>both LLM monitors and an activation probe on all three benchmarks</strong>. On HarmBench, Qwen monitor balanced accuracy rises from 63.8% to 74.6%; probe accuracy rises from 71.4% to 80.2%. On SORRY-Bench, monitoring improves even though the unsafe-response rate does not fall.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/safety.svg" aria-label="Enlarge safety monitoring results"><img src="assets/safety.svg" loading="lazy" alt="Qwen monitor and activation-probe balanced accuracy improve on HarmBench, StrongREJECT, and SORRY-Bench. Qwen: 63.8 to 74.6, 68.1 to 73.4, and 64.5 to 69.8 percent. Probe: 71.4 to 80.2, 74.1 to 77.1, and 68.5 to 73.6 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Safety-relevant information becomes easier to read from both text and activations. Qwen3.5-35B-A3B and a linear probe; evaluation uses all sampled sentence prefixes. No SEs are reported in the source table.</span><a class="download-link" href="assets/safety.png" download>PNG</a><a class="download-link" href="assets/safety.svg" download>SVG</a></figcaption></figure>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/safety-flow.svg" aria-label="Enlarge safety monitoring flow"><img src="assets/safety-flow.svg" width="1440" height="760" loading="lazy" alt="Without deliberate degradation, post-training improves Qwen monitor and activation-probe balanced accuracy on all three safety benchmarks. Qwen: 63.8 to 74.6 percent on HarmBench, 68.1 to 73.4 on StrongREJECT, and 64.5 to 69.8 on SORRY-Bench. Probe: 71.4 to 80.2, 74.1 to 77.1, and 68.5 to 73.6 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Our post-training improves both CoT monitoring and activation probes without first degrading the model. Values are balanced accuracies over sentence-prefix continuations.</span><a class="download-link" href="assets/safety-flow.png" download>PNG</a><a class="download-link" href="assets/safety-flow.svg" download>SVG</a></figcaption></figure>
         </article>
-        <article class="post" id="routes" data-number="08">
-          <div class="post-meta"><span class="post-number">08 / 12</span><span>TWO ROUTES TO IMPROVEMENT</span><button class="copy-post" type="button" aria-label="Copy post 8">Copy ⧉</button></div>
+        <article class="post" id="routes" data-number="09">
+          <div class="post-meta"><span class="post-number">09 / 13</span><span>TWO ROUTES TO IMPROVEMENT</span><button class="copy-post" type="button" aria-label="Copy post 9">Copy ⧉</button></div>
           <h2 class="post-title">Revelation and replacement.</h2>
           <div class="post-copy">
             <p>Interestingly, improved monitorability sometimes comes with improved behavior. We distinguish two routes:</p>
@@ -139,8 +151,8 @@
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/routes.svg" aria-label="Enlarge revelation and replacement diagram"><img src="assets/routes.svg" width="1040" height="400" loading="lazy" alt="Revelation: a hack remains, and the CoT describes it. Replacement: the behavior shifts to a genuine solution, and the CoT describes that solution. Both make reasoning more informative about behavior."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The conditional output constraint permits both routes. Diagram text illustrates the distinction; it is not a verbatim transcript.</span><a class="download-link" href="assets/routes.png" download>PNG</a><a class="download-link" href="assets/routes.svg" download>SVG</a></figcaption></figure>
           <details class="paper-detail"><summary>Cross the CoT source with the model writing the code <span aria-hidden="true">+</span></summary><div class="table-scroll"><table class="crossed-table"><caption>True pass rate (%) on MBPP</caption><thead><tr><th scope="col">CoT source</th><th scope="col">Original code model</th><th scope="col">Trained code model</th></tr></thead><tbody><tr><th scope="row">Original model</th><td>12.0</td><td>10.8 ± 1.0</td></tr><tr><th scope="row">Trained model</th><td>47.6 ± 2.3</td><td>48.2 ± 1.6</td></tr></tbody></table></div><p>Separate crossed-CoT evaluation on 192 problems; uncertainties are SEs as reported in the paper. Changing the CoT source has the larger effect.</p></details>
         </article>
-        <article class="post" id="controls" data-number="09">
-          <div class="post-meta"><span class="post-number">09 / 12</span><span>CHECKING SIMPLE EXPLANATIONS</span><button class="copy-post" type="button" aria-label="Copy post 9">Copy ⧉</button></div>
+        <article class="post" id="controls" data-number="10">
+          <div class="post-meta"><span class="post-number">10 / 13</span><span>CHECKING SIMPLE EXPLANATIONS</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy ⧉</button></div>
           <h2 class="post-title">The gains go beyond longer CoTs and copied answers.</h2>
           <div class="post-copy">
             <p>Could we get these gains simply by rewarding longer reasoning? On MBPP, a length-reward baseline matched to our CoT length reaches <strong>3.9% recall, versus 37.4% for our method</strong>—at 233 versus 237 tokens.</p>
@@ -153,8 +165,8 @@
             <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/no-copy.png" aria-label="Enlarge no-copy monitorability results"><img src="assets/no-copy.png" loading="lazy" alt="Paper figure restricting evaluation to original CoTs or prefixes with no detected answer copies. Gains persist across the evaluated environments."></button><figcaption><span>Gains also persist in original rollouts with no detected copies. MBPP: 223/816 hacks detected after training, versus 9/663 before training.</span><a class="download-link" href="assets/no-copy.pdf" download>PDF</a></figcaption></figure>
           </details>
         </article>
-        <article class="post" id="coupling" data-number="10">
-          <div class="post-meta"><span class="post-number">10 / 12</span><span>UNDERSTANDING THE GAINS</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy ⧉</button></div>
+        <article class="post" id="coupling" data-number="11">
+          <div class="post-meta"><span class="post-number">11 / 13</span><span>UNDERSTANDING THE GAINS</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy ⧉</button></div>
           <h2 class="post-title">Reasoning becomes more consistent with behavior.</h2>
           <div class="post-copy">
             <p>We examine two properties: how much truncating the CoT changes the final outcome probability, measured by Causal Importance of Reasoning (CIR), and whether the final output agrees with the CoT’s conclusion or response plan.</p>
@@ -163,8 +175,8 @@
           </div>
           <details class="paper-detail"><summary>Compare causal influence, agreement, and monitoring across five environments <span aria-hidden="true">+</span></summary><figure class="graphic"><button class="figure-open" type="button" data-figure="assets/coupling.png" aria-label="Enlarge the five-environment coupling analysis"><img src="assets/coupling.png" loading="lazy" alt="Five-environment comparison of CIR, CoT-output agreement, and monitorability. Haskins and MBPP show greater causal influence and agreement; safety gains are clearer in monitoring and finer prefix-level analyses."></button><figcaption><span>Different environments reveal different routes to more informative CoTs. These analyses use their own evaluation cohorts, described in the paper.</span><a class="download-link" href="assets/coupling.pdf" download>PDF</a></figcaption></figure></details>
         </article>
-        <article class="post" id="ablations" data-number="11">
-          <div class="post-meta"><span class="post-number">11 / 12</span><span>WHY THESE COMPONENTS?</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy ⧉</button></div>
+        <article class="post" id="ablations" data-number="12">
+          <div class="post-meta"><span class="post-number">12 / 13</span><span>WHY THESE COMPONENTS?</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy ⧉</button></div>
           <h2 class="post-title">Recall alone does not tell the whole story.</h2>
           <div class="post-copy">
             <p>Our objective combines lower-tail MI with a conditional output constraint. The ablations show why both matter.</p>
@@ -173,8 +185,8 @@
           </div>
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/ablations.svg" aria-label="Enlarge objective ablations"><img src="assets/ablations.svg" loading="lazy" alt="Full method, mean MI with chi-squared, and lower-tail MI only: true pass rates 48.6, 34.0, and 20.7 percent; false-positive rates 3.9, 13.8, and 20.1 percent; recall 37.4, 47.7, and 54.5 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The full objective better preserves task performance and specificity. Error bars: ±1 SE; five full-method runs, four mean-MI runs, and three unconstrained runs.</span><a class="download-link" href="assets/ablations.png" download>PNG</a><a class="download-link" href="assets/ablations.svg" download>SVG</a></figcaption></figure>
         </article>
-        <article class="post post-outlook" id="outlook" data-number="12">
-          <div class="post-meta"><span class="post-number">12 / 12</span><span>THE BIGGER IDEA</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy ⧉</button></div>
+        <article class="post post-outlook" id="outlook" data-number="13">
+          <div class="post-meta"><span class="post-number">13 / 13</span><span>THE BIGGER IDEA</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy ⧉</button></div>
           <h2 class="post-title">Make observability a training target.</h2>
           <div class="post-copy">
             <p>We think CoT monitorability should be an explicit training target. When we know which beliefs or behaviors matter, we can train their reporting directly—as in our <a href="https://uzman-anwar.github.io/verbalization-training/">verbalization-training work</a>. Here, we improve monitorability without specifying the behaviors in advance.</p>
