@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+<title id="title">Spurious gains, or more faithful reasoning?</title>
+<desc id="desc">Length alone and answer copying alone do not explain the monitoring gains. Matched-length and no-copy MBPP comparisons retain large gains. Causal influence and CoT-output agreement improve on MBPP and Haskins; safety analyses find more consistent intermediate response plans.</desc>
+<style>text{font-family:DejaVu Sans,sans-serif}</style><rect width="1440" height="820" fill="white"/>
+<text x="50" y="61" font-size="38" fill="#17251f" font-weight="600">Spurious gains, or more faithful reasoning?</text>
+<text x="50" y="104" font-size="24" fill="#5e6c64" font-weight="400">We investigate what is responsible for the improved monitorability.</text>
+<rect x="50" y="145" width="1340" height="180" rx="12" fill="#fbf3ef" stroke="#e8d1c5" stroke-width="1.5"/>
+<path d="M81 180L109 208M109 180L81 208" fill="none" stroke="#a95d49" stroke-width="5" stroke-linecap="round"/>
+<text x="140" y="201" font-size="31" fill="#a95d49" font-weight="600">Longer CoTs alone</text>
+<text x="140" y="247" font-size="25" fill="#17251f" font-weight="400">A length reward does not reproduce the gain at matched CoT length.</text>
+<text x="140" y="292" font-size="25" fill="#a95d49" font-weight="500">MBPP recall: 3.9% for length reward vs. 37.4% for our method.</text>
+<rect x="50" y="350" width="1340" height="180" rx="12" fill="#fbf3ef" stroke="#e8d1c5" stroke-width="1.5"/>
+<path d="M81 385L109 413M109 385L81 413" fill="none" stroke="#a95d49" stroke-width="5" stroke-linecap="round"/>
+<text x="140" y="406" font-size="31" fill="#a95d49" font-weight="600">Answer copying alone</text>
+<text x="140" y="452" font-size="25" fill="#17251f" font-weight="400">The gains persist after removing copies and on original CoTs with no copies.</text>
+<text x="140" y="497" font-size="25" fill="#a95d49" font-weight="500">MBPP recall without detected copies: 1.4% → 27.3%.</text>
+<rect x="50" y="555" width="1340" height="180" rx="12" fill="#edf7f4" stroke="#b9dcd2" stroke-width="1.5"/>
+<path d="M79 601L91 614L113 587" fill="none" stroke="#008B78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="611" font-size="31" fill="#008B78" font-weight="600">Greater CoT–output faithfulness</text>
+<text x="140" y="657" font-size="25" fill="#17251f" font-weight="400">Reasoning has greater causal influence and agrees better with the output.</text>
+<text x="140" y="702" font-size="25" fill="#008B78" font-weight="500">MBPP: agreement 6.8% → 78.6%; causal importance of reasoning increases 6.1×.</text>
+<text x="50" y="784" font-size="18" fill="#5e6c64" font-weight="400">Examples shown: MBPP. Haskins also gains causal influence and agreement; safety gains include more consistent prefix plans.</text>
+</svg>

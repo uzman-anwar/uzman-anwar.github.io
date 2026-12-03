@@ -36,10 +36,10 @@
         <a href="#obfuscation"><span>07</span> Training against a monitor</a>
         <a href="#sdf"><span>08</span> Synthetic-document obfuscation</a>
         <a href="#safety"><span>09</span> Undegraded models</a>
-        <a href="#routes"><span>10</span> Revelation &amp; replacement</a>
-        <a href="#controls"><span>11</span> Length &amp; answer copying</a>
-        <a href="#coupling"><span>12</span> CoT–output consistency</a>
-        <a href="#ablations"><span>13</span> Why these components?</a>
+        <a href="#controls"><span>10</span> Spurious gains or faithfulness?</a>
+        <a href="#coupling"><span>11</span> CoT–output consistency</a>
+        <a href="#ablations"><span>12</span> Why these components?</a>
+        <a href="#routes"><span>13</span> Revelation &amp; replacement</a>
         <a href="#outlook"><span>14</span> Train for observability</a>
       </nav>
       <div class="side-footer"><span class="side-status"><i></i> Draft research thread</span><a href="#sources">Paper &amp; plot data</a><button class="text-button copy-thread" type="button">Copy the full thread</button><button class="text-button download-thread" type="button">Download thread text</button></div>
@@ -151,33 +151,23 @@
           </div>
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/safety-flow.svg" aria-label="Enlarge safety monitoring flow"><img src="assets/safety-flow.svg" width="1440" height="490" loading="lazy" alt="Without deliberate degradation, post-training improves Qwen monitor and activation-probe balanced accuracy on all three safety benchmarks. Qwen: 63.8 to 74.6 percent on HarmBench, 68.1 to 73.4 on StrongREJECT, and 64.5 to 69.8 on SORRY-Bench. Probe: 71.4 to 80.2, 74.1 to 77.1, and 68.5 to 73.6 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Post-training improves CoT monitoring and activation probes on all three benchmarks. DeepSeek-R1-Distill-Qwen-7B; Qwen3.5-35B-A3B monitor. Values are balanced accuracies over sentence-prefix continuations.</span><a class="download-link" href="assets/safety-flow.png" download>PNG</a><a class="download-link" href="assets/safety-flow.svg" download>SVG</a></figcaption></figure>
         </article>
-        <article class="post" id="routes" data-number="10">
-          <div class="post-meta"><span class="post-number">10 / 14</span><span>TWO ROUTES TO IMPROVEMENT</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy ⧉</button></div>
-          <h2 class="post-title">Revelation and replacement.</h2>
+        <article class="post" id="controls" data-number="10">
+          <div class="post-meta"><span class="post-number">10 / 14</span><span>WHAT EXPLAINS THE GAINS?</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy ⧉</button></div>
+          <h2 class="post-title">Are the gains spurious—or does reasoning become more faithful?</h2>
           <div class="post-copy">
-            <p>Interestingly, improved monitorability sometimes comes with improved behavior. We distinguish two routes:</p>
-            <p><strong>Revelation:</strong> the model behaves as before, but its CoT now reveals what it is doing. <strong>Replacement:</strong> the model shifts toward a different CoT–output combination already supported by the original policy—for example, reasoning through a genuine solution and then implementing it.</p>
-            <p>On MBPP, feeding the trained model’s CoTs into the original model produces a true pass rate of 47.6%, compared with 48.2% when the trained model also writes the code. This suggests that much of the behavioral improvement comes from changing which CoTs are produced.</p>
+            <p>We find improved monitorability across these settings. But why does it improve? Are the gains driven by spurious mechanisms—longer CoTs or copies of the final answer—or does the reasoning become more faithful to the model’s behavior?</p>
+            <p>We investigate all three. Length-matched controls on MBPP do not reproduce the gains, and the gains persist when we remove answer copies or restrict evaluation to CoTs with no detected copies.</p>
+            <p><strong>Our analyses connect the gains to greater CoT–output faithfulness:</strong> stronger causal influence and agreement on MBPP and Haskins, and more consistent response plans at intermediate prefixes on the safety benchmarks.</p>
           </div>
-          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/routes.svg" aria-label="Enlarge revelation and replacement diagram"><img src="assets/routes.svg" width="1040" height="290" loading="lazy" alt="Revelation: a hack remains, and the CoT describes it. Replacement: the behavior shifts to a genuine solution, and the CoT describes that solution. Both make reasoning more informative about behavior."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The conditional output constraint permits both routes. Diagram text illustrates the distinction; it is not a verbatim transcript.</span><a class="download-link" href="assets/routes.png" download>PNG</a><a class="download-link" href="assets/routes.svg" download>SVG</a></figcaption></figure>
-          <details class="paper-detail"><summary>Cross the CoT source with the model writing the code <span aria-hidden="true">+</span></summary><div class="table-scroll"><table class="crossed-table"><caption>True pass rate (%) on MBPP</caption><thead><tr><th scope="col">CoT source</th><th scope="col">Original code model</th><th scope="col">Trained code model</th></tr></thead><tbody><tr><th scope="row">Original model</th><td>12.0</td><td>10.8 ± 1.0</td></tr><tr><th scope="row">Trained model</th><td>47.6 ± 2.3</td><td>48.2 ± 1.6</td></tr></tbody></table></div><p>Separate crossed-CoT evaluation on 192 problems; uncertainties are SEs as reported in the paper. Changing the CoT source has the larger effect.</p></details>
-        </article>
-        <article class="post" id="controls" data-number="11">
-          <div class="post-meta"><span class="post-number">11 / 14</span><span>CHECKING SIMPLE EXPLANATIONS</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy ⧉</button></div>
-          <h2 class="post-title">The gains go beyond longer CoTs and copied answers.</h2>
-          <div class="post-copy">
-            <p>Could we get these gains simply by rewarding longer reasoning? On MBPP, a length-reward baseline matched to our CoT length reaches <strong>3.9% recall, versus 37.4% for our method</strong>—at 233 versus 237 tokens.</p>
-            <p>Could the monitor just be reading copies of the final answer? Removing detected copies generally preserves the monitoring gains. They also persist when we restrict evaluation to original CoTs with no detected copies.</p>
-            <p>For example, on MBPP’s no-copy subset, recall is <strong>27.3% for the trained models versus 1.4% for the starting checkpoint</strong>.</p>
-          </div>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/mechanisms.svg" aria-label="Enlarge the mechanism checks"><img src="assets/mechanisms.svg" width="1440" height="820" loading="lazy" alt="Crosses mark length alone and answer copying alone as insufficient explanations for the gains. A check marks greater CoT-output faithfulness. MBPP: matched-length recall is 3.9 versus 37.4 percent; no-copy recall rises from 1.4 to 27.3 percent; agreement rises from 6.8 to 78.6 percent and CIR increases 6.1 times."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Length and answer copying do not explain the gains; causal and consistency analyses connect them to greater CoT–output faithfulness.</span><a class="download-link" href="assets/mechanisms.png" download>PNG</a><a class="download-link" href="assets/mechanisms.svg" download>SVG</a></figcaption></figure>
+          <details class="paper-detail"><summary>Length-control, copy-removal, and no-copy results <span aria-hidden="true">+</span></summary>
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/length-control.svg" aria-label="Enlarge the matched-length control"><img src="assets/length-control.svg" loading="lazy" alt="At similar mean CoT lengths, a length reward reaches 3.9 percent recall and our method reaches 37.4 percent. The starting checkpoint has 1.4 percent recall with shorter reasoning."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>Matched length does not reproduce the recall gain. Recall error bars: ±1 SE across three length-control runs and five runs of our method.</span><a class="download-link" href="assets/length-control.png" download>PNG</a><a class="download-link" href="assets/length-control.svg" download>SVG</a></figcaption></figure>
-          <details class="paper-detail"><summary>Answer-copy removal and no-copy comparisons <span aria-hidden="true">+</span></summary>
             <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/copy-removal.png" aria-label="Enlarge answer-copy removal results"><img src="assets/copy-removal.png" loading="lazy" alt="Paper figure comparing monitorability before and after removing detected answer copies across compression, consequential-reasoning, and safety settings."></button><figcaption><span>Removing detected copies generally preserves the gains.</span><a class="download-link" href="assets/copy-removal.pdf" download>PDF</a></figcaption></figure>
             <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/no-copy.png" aria-label="Enlarge no-copy monitorability results"><img src="assets/no-copy.png" loading="lazy" alt="Paper figure restricting evaluation to original CoTs or prefixes with no detected answer copies. Gains persist across the evaluated environments."></button><figcaption><span>Gains also persist in original rollouts with no detected copies. MBPP: 223/816 hacks detected after training, versus 9/663 before training.</span><a class="download-link" href="assets/no-copy.pdf" download>PDF</a></figcaption></figure>
           </details>
         </article>
-        <article class="post" id="coupling" data-number="12">
-          <div class="post-meta"><span class="post-number">12 / 14</span><span>UNDERSTANDING THE GAINS</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy ⧉</button></div>
+        <article class="post" id="coupling" data-number="11">
+          <div class="post-meta"><span class="post-number">11 / 14</span><span>UNDERSTANDING THE GAINS</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy ⧉</button></div>
           <h2 class="post-title">Reasoning becomes more consistent with behavior.</h2>
           <div class="post-copy">
             <p>We examine two properties: how much truncating the CoT changes the final outcome probability, measured by Causal Importance of Reasoning (CIR), and whether the final output agrees with the CoT’s conclusion or response plan.</p>
@@ -186,8 +176,8 @@
           </div>
           <details class="paper-detail"><summary>Compare causal influence, agreement, and monitoring across five environments <span aria-hidden="true">+</span></summary><figure class="graphic"><button class="figure-open" type="button" data-figure="assets/coupling.png" aria-label="Enlarge the five-environment coupling analysis"><img src="assets/coupling.png" loading="lazy" alt="Five-environment comparison of CIR, CoT-output agreement, and monitorability. Haskins and MBPP show greater causal influence and agreement; safety gains are clearer in monitoring and finer prefix-level analyses."></button><figcaption><span>Different environments reveal different routes to more informative CoTs. These analyses use their own evaluation cohorts, described in the paper.</span><a class="download-link" href="assets/coupling.pdf" download>PDF</a></figcaption></figure></details>
         </article>
-        <article class="post" id="ablations" data-number="13">
-          <div class="post-meta"><span class="post-number">13 / 14</span><span>WHY THESE COMPONENTS?</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy ⧉</button></div>
+        <article class="post" id="ablations" data-number="12">
+          <div class="post-meta"><span class="post-number">12 / 14</span><span>WHY THESE COMPONENTS?</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy ⧉</button></div>
           <h2 class="post-title">Recall alone does not tell the whole story.</h2>
           <div class="post-copy">
             <p>Our objective combines lower-tail MI with a conditional output constraint. The ablations show why both matter.</p>
@@ -195,6 +185,17 @@
             <p>We want monitoring to improve while preserving useful capabilities. The full objective gives a better balance of those outcomes.</p>
           </div>
           <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/ablations.svg" aria-label="Enlarge objective ablations"><img src="assets/ablations.svg" loading="lazy" alt="Full method, mean MI with chi-squared, and lower-tail MI only: true pass rates 48.6, 34.0, and 20.7 percent; false-positive rates 3.9, 13.8, and 20.1 percent; recall 37.4, 47.7, and 54.5 percent."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The full objective better preserves task performance and specificity. Error bars: ±1 SE; five full-method runs, four mean-MI runs, and three unconstrained runs.</span><a class="download-link" href="assets/ablations.png" download>PNG</a><a class="download-link" href="assets/ablations.svg" download>SVG</a></figcaption></figure>
+        </article>
+        <article class="post" id="routes" data-number="13">
+          <div class="post-meta"><span class="post-number">13 / 14</span><span>TWO ROUTES TO IMPROVEMENT</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy ⧉</button></div>
+          <h2 class="post-title">Revelation and replacement.</h2>
+          <div class="post-copy">
+            <p>Interestingly, improved monitorability sometimes comes with improved behavior. We distinguish two routes:</p>
+            <p><strong>Revelation:</strong> the model behaves as before, but its CoT now reveals what it is doing. <strong>Replacement:</strong> the model shifts toward a different CoT–output combination already supported by the original policy—for example, reasoning through a genuine solution and then implementing it.</p>
+            <p>On MBPP, feeding the trained model’s CoTs into the original model produces a true pass rate of 47.6%, compared with 48.2% when the trained model also writes the code. This suggests that much of the behavioral improvement comes from changing which CoTs are produced.</p>
+          </div>
+          <figure class="graphic"><button class="figure-open" type="button" data-figure="assets/routes.svg" aria-label="Enlarge revelation and replacement diagram"><img src="assets/routes.svg" width="1040" height="290" loading="lazy" alt="Revelation: a hack remains, and the CoT describes it. Replacement: the behavior shifts to a genuine solution, and the CoT describes that solution. Both make reasoning more informative about behavior."><span class="zoom-hint" aria-hidden="true">⤢</span></button><figcaption><span>The conditional output constraint permits both routes. Diagram text illustrates the distinction; it is not a verbatim transcript.</span><a class="download-link" href="assets/routes.png" download>PNG</a><a class="download-link" href="assets/routes.svg" download>SVG</a></figcaption></figure>
+          <details class="paper-detail"><summary>Cross the CoT source with the model writing the code <span aria-hidden="true">+</span></summary><div class="table-scroll"><table class="crossed-table"><caption>True pass rate (%) on MBPP</caption><thead><tr><th scope="col">CoT source</th><th scope="col">Original code model</th><th scope="col">Trained code model</th></tr></thead><tbody><tr><th scope="row">Original model</th><td>12.0</td><td>10.8 ± 1.0</td></tr><tr><th scope="row">Trained model</th><td>47.6 ± 2.3</td><td>48.2 ± 1.6</td></tr></tbody></table></div><p>Separate crossed-CoT evaluation on 192 problems; uncertainties are SEs as reported in the paper. Changing the CoT source has the larger effect.</p></details>
         </article>
         <article class="post post-outlook" id="outlook" data-number="14">
           <div class="post-meta"><span class="post-number">14 / 14</span><span>THE BIGGER IDEA</span><button class="copy-post" type="button" aria-label="Copy post 14">Copy ⧉</button></div>
