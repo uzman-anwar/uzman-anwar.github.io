@@ -1,7 +1,8 @@
 """Render the tweetprint's charts from the manuscript values in data.json.
 
 Run: python3 plot_results.py
-Requires matplotlib and numpy. Original paper figures are copied separately.
+Requires matplotlib and numpy; the objective also uses LaTeX and dvipng.
+Original paper figures are copied separately.
 """
 import json
 from pathlib import Path
@@ -28,21 +29,26 @@ plt.rcParams.update({
 })
 
 
+@plt.rc_context({
+    "text.usetex": True,
+    "font.family": "serif",
+    "font.serif": ["Computer Modern Roman"],
+})
 def objective_figure():
     """Equations from sections/02_method.tex: MI target and constrained objective."""
     fig = plt.figure(figsize=(12, 6.8))
     fig.text(.055, .91, "Preserve information for unknown monitoring tasks",
              fontsize=21, weight="semibold")
-    fig.text(.5, .75, r"$\max_{\theta}\ I_{\pi_\theta}(O;Z\mid X)$",
+    fig.text(.5, .75, r"$\displaystyle\max_{\theta}\ I_{\pi_\theta}(O;Z\mid X)$",
              ha="center", fontsize=35, color=TRAINED)
-    fig.text(.5, .64, "X: prompt     Z: chain of thought     O: output",
+    fig.text(.5, .64, r"$X$: prompt \qquad $Z$: chain of thought \qquad $O$: output",
              ha="center", fontsize=16, color=MUTED)
     fig.add_artist(plt.Line2D([.055, .945], [.56, .56],
                             transform=fig.transFigure, color="#dce5dd", lw=1))
     fig.text(.055, .49, "OUR POST-TRAINING OBJECTIVE", fontsize=13,
              weight="semibold", color=TRAINED)
     fig.text(.5, .37,
-             r"$\max_{\theta}\ \mathrm{LCVaR}_{0.75}(r^{\mathrm{MI}}_{\theta})$",
+             r"$\displaystyle\max_{\theta}\ \mathrm{LCVaR}_{0.75}(r^{\mathrm{MI}}_{\theta})$",
              ha="center", fontsize=30)
     fig.text(.5, .25,
              r"$\mathrm{subject\ to}\quad\mathcal{D}^{\mathrm{cond}}_{\chi^2}"
@@ -52,6 +58,8 @@ def objective_figure():
              ha="center", fontsize=17, color=TRAINED)
     for extension in ["svg", "png"]:
         fig.savefig(ASSETS / f"objective.{extension}", dpi=170)
+    svg = ASSETS / "objective.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
