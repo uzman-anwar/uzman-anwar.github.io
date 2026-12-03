@@ -163,19 +163,16 @@ def ablation_figure():
     text(80, 366, "Improve monitorability.", 29)
     text(80, 411, "Preserve useful behavior.", 29)
 
-    for y, color, fill, title, results, note in [
+    for y, color, fill, title, results in [
         (40, NAVY, "#f3f5fa", "Without the χ² constraint",
-         ["Greater behavioral changes.", "Lower task performance."],
-         "Lower-tail objective unchanged."),
+         ["Greater behavioral changes.", "Lower task performance."]),
         (380, VIOLET, "#f6f4fa", "Without lower-tail optimization",
-         ["Less stable training.", "Worse worst-case monitorability."],
-         "Use mean MI; χ² unchanged."),
+         ["Less stable training.", "Worse worst-case monitorability."]),
     ]:
         parts.append(f'<rect x="790" y="{y}" width="600" height="260" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
         text(815, y+50, title, 30, color, 600)
         for i, result in enumerate(results):
             text(815, y+116+i*45, result, 28)
-        text(815, y+222, note, 22, "#69736d")
     parts.append('<path d="M530 340H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>')
     for target_y, color in [(170, NAVY), (510, VIOLET)]:
         parts.append(f'<path d="M630 340V{target_y}H765 M754 {target_y-8}L768 {target_y}L754 {target_y+8}" stroke="{color}" stroke-width="3" fill="none" stroke-linejoin="round"/>')

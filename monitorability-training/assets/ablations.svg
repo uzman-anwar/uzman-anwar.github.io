@@ -11,12 +11,10 @@
 <text x="815" y="90" font-size="30" fill="#2E4780" font-weight="600">Without the χ² constraint</text>
 <text x="815" y="156" font-size="28" fill="#17251f" font-weight="400">Greater behavioral changes.</text>
 <text x="815" y="201" font-size="28" fill="#17251f" font-weight="400">Lower task performance.</text>
-<text x="815" y="262" font-size="22" fill="#69736d" font-weight="400">Lower-tail objective unchanged.</text>
 <rect x="790" y="380" width="600" height="260" rx="12" fill="#f6f4fa" stroke="#8064C4" stroke-width="2"/>
 <text x="815" y="430" font-size="30" fill="#8064C4" font-weight="600">Without lower-tail optimization</text>
 <text x="815" y="496" font-size="28" fill="#17251f" font-weight="400">Less stable training.</text>
 <text x="815" y="541" font-size="28" fill="#17251f" font-weight="400">Worse worst-case monitorability.</text>
-<text x="815" y="602" font-size="22" fill="#69736d" font-weight="400">Use mean MI; χ² unchanged.</text>
 <path d="M530 340H630" stroke="#cbd7cc" stroke-width="3" fill="none"/>
 <path d="M630 340V170H765 M754 162L768 170L754 178" stroke="#2E4780" stroke-width="3" fill="none" stroke-linejoin="round"/>
 <path d="M630 340V510H765 M754 502L768 510L754 518" stroke="#8064C4" stroke-width="3" fill="none" stroke-linejoin="round"/>
