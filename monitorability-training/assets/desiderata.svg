@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
-  <title id="title">Three desiderata for monitorability training</title>
-  <desc id="desc">Robust improvement, behavioral conservatism, and non-manipulability.</desc>
-  <style>text{font-family:DejaVu Sans,sans-serif;fill:#17251f}.heading{font-size:30px;font-weight:600;fill:#008B78}.body{font-size:26px}</style>
-  <rect width="1200" height="660" fill="white"/>
-  <text x="50" y="60" font-size="36" font-weight="600">Three desiderata for monitorability training</text>
-  <text x="50" y="140" class="heading">1. Robust improvement.</text>
-  <text x="50" y="188" class="body">Improve monitorability across trajectories, including the least</text>
-  <text x="50" y="228" class="body">monitorable ones. Improving the average is not enough.</text>
-  <path d="M50 266H1150" stroke="#dce5dd"/>
-  <text x="50" y="330" class="heading">2. Behavioral conservatism.</text>
-  <text x="50" y="378" class="body">Preserve useful capabilities and limit arbitrary behavioral changes,</text>
-  <text x="50" y="418" class="body">while allowing shifts away from undesirable behavior.</text>
-  <path d="M50 456H1150" stroke="#dce5dd"/>
-  <text x="50" y="520" class="heading">3. Non-manipulability.</text>
-  <text x="50" y="568" class="body">Avoid increasing the model’s ability to manipulate its CoT and</text>
-  <text x="50" y="608" class="body">selectively conceal reasoning to evade monitoring.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 869" role="img" aria-labelledby="title desc">
+<title id="title">Three desiderata for monitorability training</title>
+<desc id="desc">Verbatim requirements from the paper’s Problem Statement.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17251f}.heading{font-size:38px;font-weight:600;fill:#008B78}.body{font-size:36px}</style>
+<rect width="1200" height="869" fill="white"/>
+<text x="36" y="63" font-size="42" font-weight="600">Three desiderata for monitorability training</text>
+<text x="36" y="150" class="heading">R1. Robust improvement.</text>
+<text x="36" y="206" class="body">The procedure should improve monitorability across trajectories,</text>
+<text x="36" y="254" class="body">including the least-monitorable ones, rather than only on average.</text>
+<path d="M36 294H1164" stroke="#dce5dd"/>
+<text x="36" y="359" class="heading">R2. Behavioural conservatism.</text>
+<text x="36" y="415" class="body">The procedure should preserve useful capabilities and limit arbitrary</text>
+<text x="36" y="463" class="body">behavioral changes while allowing shifts away from undesirable</text>
+<text x="36" y="511" class="body">behavior.</text>
+<path d="M36 551H1164" stroke="#dce5dd"/>
+<text x="36" y="616" class="heading">R3. Non-manipulability.</text>
+<text x="36" y="672" class="body">Post-training should not increase the model&#x27;s ability to manipulate its</text>
+<text x="36" y="720" class="body">CoT and thus evade monitoring, for example by teaching it to produce</text>
+<text x="36" y="768" class="body">monitorable-looking CoTs while retaining the ability to selectively</text>
+<text x="36" y="816" class="body">conceal its reasoning.</text>
 </svg>
