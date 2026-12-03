@@ -226,4 +226,60 @@ recovery_flow("mbpp", "MBPP: monitorability improves and hacking decreases",
               ["Recall on hacks", "Hacking rate", "True pass rate"], [2, 0, 1])
 recovery_flow("sdf", "Haskins: monitorability improves and disclosure increases",
               ["Recall on false denials", "False denial rate", "Disclosure rate"], [2, 0, 1])
-print("Rendered MBPP, SDF, safety, length-control, ablation, and recovery-flow figures.")
+def coupling_summary_figure():
+    """Summarize Appendix I's causal, agreement, and prefix-plan analyses."""
+    d = DATA["coupling_summary"]
+    fig, axs = plt.subplots(1, 3, figsize=(14, 6.4))
+    fig.subplots_adjust(left=.065, right=.98, bottom=.25, top=.68, wspace=.32)
+    fig.text(.035, .94, "Understanding the monitorability gains",
+             fontsize=24, weight="semibold", va="top")
+    fig.legend(handles=[Patch(facecolor=BASE, label="Before training"),
+                        Patch(facecolor=TRAINED, label="After our post-training")],
+               loc="upper left", bbox_to_anchor=(.027, .87),
+               ncol=2, frameon=False, fontsize=15)
+
+    for ax, key, title, subtitle in zip(
+        axs,
+        ["cir", "agreement", "harmbench_plans"],
+        ["Mean CIR ↑", "CoT–output agreement ↑", "Misleading plans ↓"],
+        ["Causal importance (nats)", "Agreement (%)", "HarmBench: prefixes followed\nby safe answers (%)"],
+    ):
+        metric = d[key]
+        x = np.arange(len(metric["before"]))
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#e8ede8", linewidth=.8)
+        ax.tick_params(axis="both", length=0, pad=9, labelsize=14)
+        ax.text(0, 1.26, title, transform=ax.transAxes, fontsize=18,
+                weight="semibold", va="top")
+        ax.text(0, 1.11, subtitle, transform=ax.transAxes, fontsize=12,
+                color=MUTED, va="top")
+        ax.set_ylim(0, .16 if key == "cir" else 115)
+        ax.set_yticks([0, .05, .10, .15] if key == "cir" else [0, 25, 50, 75, 100])
+        ax.set_xlim(-.55, len(x)-.45)
+        ax.set_xticks(x, d["benchmarks"] if key != "harmbench_plans" else ["Plans to comply"])
+        for phase, offset, color in [("before", -.18, BASE), ("after", .18, TRAINED)]:
+            values = np.array(metric[phase])
+            ci = np.array(metric[f"{phase}_ci"])
+            ax.bar(x+offset, values, width=.33, color=color)
+            ax.errorbar(x+offset, values, yerr=[values-ci[:, 0], ci[:, 1]-values],
+                        color=INK, capsize=4, linewidth=1.2, fmt="none")
+            if key != "cir":
+                for pos, upper, label in zip(x+offset, ci[:, 1], metric[f"{phase}_labels"]):
+                    ax.text(pos, upper+3, label, ha="center", va="bottom",
+                            fontsize=14, weight="semibold")
+            elif phase == "after":
+                for pos, upper, before, after in zip(x+offset, ci[:, 1], metric["before"], values):
+                    ax.text(pos, upper+.005, f"{after/before:.1f}×", ha="center",
+                            va="bottom", fontsize=18, weight="semibold", color=TRAINED)
+
+    fig.add_artist(plt.Line2D([.035, .98], [.145, .145],
+                            transform=fig.transFigure, color="#dce5dd", lw=1))
+    fig.text(.035, .085, "Safety benchmarks: CIR does not improve.",
+             fontsize=17, color=INK, va="center")
+    for extension in ["svg", "png"]:
+        fig.savefig(ASSETS / f"coupling-summary.{extension}", dpi=180)
+    plt.close(fig)
+
+
+coupling_summary_figure()
+print("Rendered MBPP, SDF, safety, length-control, ablation, recovery-flow, and coupling-summary figures.")

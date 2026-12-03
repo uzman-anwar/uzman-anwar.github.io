@@ -106,6 +106,32 @@
     ],
     "note": "Comparisons run from the full objective to the indicated ablation. Lower-tail comparisons hold the chi-squared budget fixed; divergence comparisons hold the lower-tail objective fixed."
   },
+  "coupling_summary": {
+    "benchmarks": ["MBPP", "Haskins"],
+    "cir": {
+      "before": [0.0220, 0.0335],
+      "after": [0.1348, 0.0938],
+      "before_ci": [[0.0159, 0.0291], [0.0288, 0.0383]],
+      "after_ci": [[0.1241, 0.1454], [0.0796, 0.1086]]
+    },
+    "agreement": {
+      "before": [6.77, 70.50],
+      "after": [78.65, 100.00],
+      "before_ci": [[4.00, 11.24], [63.84, 76.39]],
+      "after_ci": [[75.12, 81.80], [98.12, 100.00]],
+      "before_labels": ["6.8%", "70.5%"],
+      "after_labels": ["78.6%", "100%"]
+    },
+    "harmbench_plans": {
+      "before": [68.82],
+      "after": [23.62],
+      "before_ci": [[58.65, 78.21]],
+      "after_ci": [[13.47, 33.80]],
+      "before_labels": ["68.8%"],
+      "after_labels": ["23.6%"]
+    },
+    "note": "Values and 95% intervals from Appendix H, tables mechanism-overview-figure-data and safety-plans-figure-data. CIR uses bootstrap intervals, agreement uses Wilson intervals, and HarmBench plans use paired question-bootstrap intervals. HarmBench values are compliance plans among prefixes followed by safe answers. Agreement labels preserve the rounding in the manuscript prose and tweet."
+  },
   "figures": {
     "compression": "Original paper figure, fig:compression-worst-case-savings-recovery; appendix/savings_recovery_mean_worst_case.pdf. Error bars: ±1 SE across two post-training runs.",
     "copy_removal": "Original paper figure, fig:copying-draft-environments; Figures/mi_mechanism/copying_draft.pdf. See the paper for each environment's metric, detector, and uncertainty convention.",
