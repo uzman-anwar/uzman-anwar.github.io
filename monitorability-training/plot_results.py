@@ -148,6 +148,15 @@ finish(fig, "length-control")
 def ablation_figure():
     """Compare each component removal with the same full-objective baseline."""
     import cairosvg
+    from PIL import ImageFont
+    from matplotlib import font_manager
+
+    heading_size = 30
+    fonts = {
+        weight: ImageFont.truetype(font_manager.findfont(font_manager.FontProperties(
+            family=["Arial", "Liberation Sans"], weight=name)), heading_size)
+        for weight, name in [(400, "normal"), (600, "bold")]
+    }
 
     d = DATA["ablations"]
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img">',
@@ -157,17 +166,33 @@ def ablation_figure():
     def text(x, y, value, size=25, color=INK, weight=400, anchor="start"):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
+    def heading_text(x, y, width, prefix, outcome):
+        words = [(word, 600) for word in prefix.split()] + [(word, 400) for word in outcome.split()]
+        lines, line, used = [], [], 0
+        for word, weight in words:
+            advance = fonts[weight].getlength((" " if line else "") + word)
+            if line and used + advance > width:
+                lines.append(line)
+                line, used = [], 0
+                advance = fonts[weight].getlength(word)
+            line.append((word, weight))
+            used += advance
+        lines.append(line)
+        for offset, line in enumerate(lines):
+            spans = ''.join(f'<tspan font-weight="{weight}">{escape(word)}{" " if j < len(line)-1 else ""}</tspan>'
+                            for j, (word, weight) in enumerate(line))
+            parts.append(f'<text x="{x}" y="{y+offset*38}" font-size="{heading_size}" fill="{INK}" xml:space="preserve">{spans}</text>')
+
     for x, y, width, height, i, heading, color, fill in [
         (50, 205, 460, 370, 0,
-         ["The full objective achieves", "higher true pass and", "fewer false positives."], TRAINED, "#edf7f4"),
+         ("The full objective", "achieves higher true pass and fewer false positives."), TRAINED, "#edf7f4"),
         (790, 40, 600, 310, 2,
-         ["Without the divergence constraint,", "recall rises, but true pass falls", "and false positives increase."], NAVY, "#f3f5fa"),
+         ("Without the divergence constraint,", "recall rises, but true pass falls and false positives increase."), NAVY, "#f3f5fa"),
         (790, 390, 600, 310, 1,
-         ["With mean MI instead of lower-tail MI,", "recall rises, but true pass falls", "and false positives increase."], VIOLET, "#f6f4fa"),
+         ("With mean MI instead of lower-tail MI,", "recall rises, but true pass falls and false positives increase."), VIOLET, "#f6f4fa"),
     ]:
         parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{fill}" stroke="{color}" stroke-width="2"/>')
-        for line, label in enumerate(heading):
-            text(x+25, y+45+line*31, label, 24, weight=600 if line == 0 else 400)
+        heading_text(x+25, y+45, width-50, *heading)
         for j, (key, metric) in enumerate([("true_pass", "True pass"), ("fpr", "False positives"), ("recall", "Recall on hacks")]):
             row_y = y + (180+j*75 if i == 0 else 165+j*60)
             text(x+25, row_y, metric, 22 if i == 0 else 24)
