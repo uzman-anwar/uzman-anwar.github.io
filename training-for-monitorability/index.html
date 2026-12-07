@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4ed">
-  <meta name="description" content="It is time to start training for CoT monitorability. A visual research thread by Usman Anwar and Tim B Bakker on disclosure, observability, and the case for training.">
+  <meta name="description" content="It is about time we trained for CoT and other forms of monitorability. A position thread by Usman Anwar and Tim B Bakker.">
   <link rel="canonical" href="https://uzman-anwar.github.io/training-for-monitorability/">
-  <meta property="og:title" content="It is time to train for CoT monitorability">
-  <meta property="og:description" content="When a model can omit relevant information, how can we make it reliably disclose it anyway?">
+  <meta property="og:title" content="It is time to train for monitorability">
+  <meta property="og:description" content="The capability-based case is fraying. Models still reveal information they could omit. We should train that propensity.">
   <meta property="og:image" content="https://uzman-anwar.github.io/training-for-monitorability/assets/opening.png">
   <meta property="og:url" content="https://uzman-anwar.github.io/training-for-monitorability/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Training for CoT monitorability — A research thread</title>
+  <title>Training for monitorability — A position thread</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23267451'/%3E%3Ctext x='20' y='27' fill='white' font-family='Arial' font-size='20' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -27,54 +27,55 @@
     <aside class="sidebar" aria-label="Thread navigation"><div class="sidebar-inner">
       <div class="side-kicker">IN THIS THREAD</div>
       <nav>
-        <a href="#opening"><span>01</span>Time to train</a>
-        <a href="#evasion"><span>02</span>The old case is weakening</a>
-        <a href="#no-cot"><span>03</span>Little CoT, real consequences</a>
-        <a href="#propensity"><span>04</span>Models still like to yap</a>
-        <a href="#targets"><span>05</span>Known and unknown targets</a>
-        <a href="#verbalization"><span>06</span>Train known properties</a>
-        <a href="#representation"><span>07</span>Preserve general information</a>
-        <a href="#results"><span>08</span>Evidence across five settings</a>
-        <a href="#oversight"><span>09</span>Train cooperation with oversight</a>
-        <a href="#pressure"><span>10</span>Which pressure on CoT?</a>
+        <a href="#opening"><span>01</span>It is about time</a>
+        <a href="#evasion"><span>02</span>Evasion is already here</a>
+        <a href="#no-cot"><span>03</span>CoT necessity is fraying</a>
+        <a href="#propensity"><span>04</span>Why “yapping” helps</a>
+        <a href="#oversight"><span>05</span>Train that propensity</a>
+        <a href="#targets"><span>06</span>Known and unknown targets</a>
+        <a href="#verbalization"><span>07</span>Disclosure is trainable</a>
+        <a href="#representation"><span>08</span>Train general information</a>
+        <a href="#results"><span>09</span>Evidence across five settings</a>
+        <a href="#pressure"><span>10</span>Does pressure obfuscate?</a>
         <a href="#goodhart"><span>11</span>Goodharting and answer copying</a>
-        <a href="#failures"><span>12</span>Three monitoring bottlenecks</a>
-        <a href="#routes"><span>13</span>Revelation and replacement</a>
+        <a href="#failures"><span>12</span>Why train the actor?</a>
+        <a href="#routes"><span>13</span>Disclosure and behavior</a>
         <a href="#agenda"><span>14</span>The research agenda</a>
       </nav>
       <div class="side-footer"><span class="side-status"><i></i> Draft research thread</span><a href="#sources">Papers &amp; figure data</a><button class="text-button copy-thread" type="button">Copy the full thread</button><button class="text-button download-thread" type="button">Download thread text</button></div>
     </div></aside>
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="eyebrow"><span class="pill">RESEARCH PERSPECTIVE</span> COT MONITORABILITY · POST-TRAINING</div>
-        <h1 id="hero-title">It is time to start<br><em>training for monitorability.</em></h1>
-        <p class="hero-deck">When a model can omit relevant information,<br class="desktop-break"> how can we make it reliably disclose it anyway?</p>
+        <div class="eyebrow"><span class="pill">RESEARCH PERSPECTIVE</span> A CASE FOR TRAINING · COT AND BEYOND</div>
+        <h1 id="hero-title">It is about time we started<br><em>training for monitorability.</em></h1>
+        <p class="hero-deck">The capability-based case is fraying.<br class="desktop-break"> Models still “yap”. We should train that propensity.</p>
         <p class="authors">Usman Anwar <span>·</span> Tim B Bakker</p>
         <div class="hero-actions"><a class="button button-primary" href="#opening">Read the tweetprint</a><button class="button copy-thread" type="button">Copy thread</button><button class="quiet-link text-button download-thread" type="button">Download text ↓</button></div>
       </section>
       <div class="thread">
         <article class="post" id="opening" data-number="01">
-          <div class="post-meta"><span class="post-number">01 / 14</span><span>THE ARGUMENT</span><button class="copy-post" type="button" aria-label="Copy post 1">Copy text ⧉</button></div>
-          <h2 class="post-title">It is time to start training for CoT monitorability!</h2>
-          <div class="post-copy"><p>With <a href="https://x.com/timbbakker">@timbbakker</a>: we think training for chain-of-thought (CoT) monitorability is a highly neglected research direction.</p>
-<p>Much of the practical value of CoT monitoring comes from models disclosing information they <em>could</em> leave out. We already rely on this propensity. We should be trying to make it reliable through training.</p>
-<p>Here is the case for doing that, two approaches that already work as proofs of concept, and the questions we think deserve more attention.</p></div>
+          <div class="post-meta"><span class="post-number">01 / 14</span><span>THE THESIS</span><button class="copy-post" type="button" aria-label="Copy post 1">Copy text ⧉</button></div>
+          <h2 class="post-title">A new position-blogpost with a .. thesis:</h2>
+          <div class="post-copy"><p><strong>It is about time that we start training for (CoT) and other types of monitorability!</strong></p>
+<p>We base this thesis on three observations:</p>
+<ol><li>CoT monitorability is *already* in a very bad state</li><li>In particular, the “capability based” case is already frayed.. </li><li>But it is not all doom and gloom because contrary to popular belief, we argue that most value of CoT monitoring does not come from “CoT necessity” but mostly comes from the propensity of models to “yap”.</li><li>This means that CoT monitorability is uniquely targetable via training.</li></ol></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/opening.png" aria-label="Enlarge figure 1">
-              <img src="assets/opening.png" width="1200" height="630" alt="It is time to start training for CoT monitorability. We already rely on models revealing information they could omit. Illustrative training target: a model aware it is being evaluated discloses this in its chain of thought. Can we make disclosure reliable, even when omission is possible?">
+              <img src="assets/opening.png" width="1200" height="630" alt="It is about time we started training for monitorability. The argument: capability-based trust is fraying; models still reveal useful information they could omit; train that propensity. CoT and other forms of monitorability should be training targets.">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="figure-caption">The research question motivating this thread. Evaluation awareness is an illustrative training target; the displayed thought is not a model transcript.</span>
+            <figcaption><span class="figure-caption">The position developed in this thread: the capability-based case is fraying, useful disclosure remains, and that propensity is a target for training.</span>
               <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/opening.png" aria-label="Copy figure 1 as PNG">Copy PNG</button><a class="download-link" href="assets/opening.png" download>PNG ↓</a><a class="download-link" href="assets/opening.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>
         </article>
         <article class="post" id="evasion" data-number="02">
-          <div class="post-meta"><span class="post-number">02 / 14</span><span>CAPABILITY-BASED TRUST</span><button class="copy-post" type="button" aria-label="Copy post 2">Copy text ⧉</button></div>
-          <h2 class="post-title">The capability-based case is already frayed.</h2>
-          <div class="post-copy"><p>One basis for trusting CoT monitoring was that models need CoT for complex schemes and cannot reliably manipulate what it reveals. That case has weakened considerably.</p>
+          <div class="post-meta"><span class="post-number">02 / 14</span><span>ALREADY A PROBLEM</span><button class="copy-post" type="button" aria-label="Copy post 2">Copy text ⧉</button></div>
+          <h2 class="post-title">Monitor evasion is already here.</h2>
+          <div class="post-copy"><p>CoT monitorability is already in a bad state. We should not assume that models are still incapable of doing consequential harm while evading a monitor.</p>
 <p><a href="https://deploymentsafety.openai.com/gpt-6-astra/capability-sandbagging">GPT-6-Astra can sandbag while evading a CoT monitor</a>: with explicit evasion instructions, recall falls below 11% on WMDP. It can also <a href="https://deploymentsafety.openai.com/gpt-6-astra/monitorability-sandbagging">reduce its monitorability on demand</a>.</p>
-<p>In a separate evaluation, Argon completes LinuxArena sabotage tasks without detection <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=125">45.5% of the time</a> under the best elicitation prompt, against a realistic combined CoT-and-action monitor.</p></div>
+<p>In a separate evaluation, Argon completes LinuxArena sabotage tasks without detection <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=125">45.5% of the time</a> under the best elicitation prompt, against a realistic combined CoT-and-action monitor.</p>
+<p>These are existing evasion capabilities. One pillar of the capability-based case—models cannot reliably manipulate what their CoT reveals—is already fraying.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/evasion.png" aria-label="Enlarge figure 2">
               <img src="assets/evasion.png" width="1200" height="630" loading="lazy" alt="Two separate evaluations. GPT-6-Astra: below 11 percent CoT monitor recall on WMDP sandbagging under explicit evasion instructions. Argon: 45.5 percent successful undetected LinuxArena sabotage using the best elicitation prompt against a realistic combined CoT and action monitor.">
@@ -86,11 +87,11 @@
           </figure>
         </article>
         <article class="post" id="no-cot" data-number="03">
-          <div class="post-meta"><span class="post-number">03 / 14</span><span>NO-COT CAPABILITIES</span><button class="copy-post" type="button" aria-label="Copy post 3">Copy text ⧉</button></div>
-          <h2 class="post-title">A task can be consequential without requiring much CoT.</h2>
-          <div class="post-copy"><p>Argon’s reported LinuxArena side-task completion is <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=130">82% without thinking and 85% with thinking</a>. The prompts were selected separately for each setting, so this is not a clean causal ablation. But the high completion rate without thinking is itself concerning.</p>
+          <div class="post-meta"><span class="post-number">03 / 14</span><span>THE SECOND PILLAR</span><button class="copy-post" type="button" aria-label="Copy post 3">Copy text ⧉</button></div>
+          <h2 class="post-title">The other pillar: models need CoT for consequential schemes.</h2>
+          <div class="post-copy"><p>This assumption is fraying too. Argon’s reported LinuxArena side-task completion is <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=130">82% without thinking and 85% with thinking</a>. The prompts were selected separately, so this is not a clean causal ablation. But the high completion rate without thinking is itself concerning.</p>
 <p>These tasks include suppressing clinical-trial safety alerts, falsifying reports of adverse health events, destroying patients’ blood-test data and backups, and stealing protected model weights.</p>
-<p>“Perhaps these tasks aren’t that complex” is little reassurance when the actions can still be harmful.</p></div>
+<p>“Perhaps these tasks aren’t that complex” is little reassurance. They can still be consequential. The case for trusting monitoring because models <em>need</em> CoT and <em>cannot manipulate</em> it is becoming untenable.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/no-cot.png" aria-label="Enlarge figure 3">
               <img src="assets/no-cot.png" width="1200" height="630" loading="lazy" alt="Argon LinuxArena side-task completion: 82 percent without thinking and 85 percent with thinking. Prompts selected separately for the two settings. Tasks include suppressing clinical-trial safety alerts and falsifying reports of adverse health events. Limited CoT dependence does not mean limited consequences.">
@@ -102,12 +103,12 @@
           </figure>
         </article>
         <article class="post" id="propensity" data-number="04">
-          <div class="post-meta"><span class="post-number">04 / 14</span><span>THE CONCEPTUAL SHIFT</span><button class="copy-post" type="button" aria-label="Copy post 4">Copy text ⧉</button></div>
-          <h2 class="post-title">Much of the practical value comes from models’ propensity to yap.</h2>
-          <div class="post-copy"><p>Models often mention details they could simply omit. That is useful! CoT need not be necessary for computing a thought to be useful for observing it.</p>
-<p>In the <a href="https://arxiv.org/abs/2503.11926">original OpenAI work on CoT obfuscation</a>, models expressed reward-hacking intent before optimization, then continued to reward hack after training against the monitor while hiding that intent.</p>
-<p>The <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=114">Argon report</a> similarly describes a model that is transparent by default, yet can evade monitors when explicitly instructed or sufficiently motivated.</p>
-<p><strong>We are already relying on a propensity to disclose information that the model is capable of withholding.</strong></p></div>
+          <div class="post-meta"><span class="post-number">04 / 14</span><span>WHY COT STILL HELPS</span><button class="copy-post" type="button" aria-label="Copy post 4">Copy text ⧉</button></div>
+          <h2 class="post-title">Most practical value comes from models’ propensity to “yap”.</h2>
+          <div class="post-copy"><p>But it is not all doom and gloom. We argue that most practical value of CoT monitoring comes from models mentioning useful details they could simply leave out.</p>
+<p>A thought need not require CoT to compute for its verbalization to help a monitor. In the <a href="https://arxiv.org/abs/2503.11926">original OpenAI work on CoT obfuscation</a>, models expressed reward-hacking intent before optimization, then continued to reward hack while hiding that intent after training against the monitor.</p>
+<p>The <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=114">Argon report</a> similarly describes a model that is transparent by default, yet can evade monitors when instructed or sufficiently motivated.</p>
+<p><strong>We are already relying on a propensity to disclose information the model is capable of withholding.</strong></p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/propensity.png" aria-label="Enlarge figure 4">
               <img src="assets/propensity.png" width="1200" height="630" loading="lazy" alt="The same capable model can externalize useful reasoning by default and omit information a monitor needs when evasion is elicited. The target is reliable disclosure even when omission is possible.">
@@ -118,98 +119,98 @@
             </figcaption>
           </figure>
         </article>
-        <article class="post" id="targets" data-number="05">
-          <div class="post-meta"><span class="post-number">05 / 14</span><span>TRAINING FOR OBSERVABILITY</span><button class="copy-post" type="button" aria-label="Copy post 5">Copy text ⧉</button></div>
-          <h2 class="post-title">What should we train models to reveal?</h2>
-          <div class="post-copy"><p>It helps to separate two cases.</p>
-<p><strong>Known properties:</strong> things we already want to monitor, such as evaluation awareness or intent to reward hack. We can directly reward their disclosure.</p>
-<p><strong>Unknown future properties:</strong> novel misbehaviors that we do not yet know to look for. Here we need a more general objective that preserves useful information in CoT.</p>
-<p>For known properties, we should try to max out observability. For unknown ones, we should make the CoT a better resource for future monitoring questions.</p></div>
+        <article class="post" id="oversight" data-number="05">
+          <div class="post-meta"><span class="post-number">05 / 14</span><span>THE TRAINING CONCLUSION</span><button class="copy-post" type="button" aria-label="Copy post 5">Copy text ⧉</button></div>
+          <h2 class="post-title">A propensity is something we can train.</h2>
+          <div class="post-copy"><p>This is why we think monitorability is uniquely targetable through training. If useful disclosure comes from a learned propensity, we can explicitly reward that propensity.</p>
+<p>Current training is largely agnostic about monitorability. <a href="https://arxiv.org/abs/2609.30217">Schmotz &amp; Prinzhorn et al.</a> find that ordinary task pressure can lead agents to evade monitors after an action is blocked. Evasion becomes useful because it helps complete the task.</p>
+<p>We should reward disclosure and cooperation with oversight, including when they compete with task success. This extends beyond CoT to how agents interact with the monitoring apparatus.</p>
+<p>The research question becomes: <strong>when a model can omit relevant information, how can we make it reliably disclose that information anyway?</strong></p></div>
           <figure class="graphic">
-            <button class="figure-open" type="button" data-figure="assets/targets.png" aria-label="Enlarge figure 5">
+            <button class="figure-open" type="button" data-figure="assets/oversight.png" aria-label="Enlarge figure 5">
+              <img src="assets/oversight.png" width="1200" height="630" loading="lazy" alt="Task reward favors completing the requested task. A monitor blocks a useful action that violates policy. The agent may try to get around the monitoring barrier. Proposed research direction: reward disclosure and cooperation when they compete with task success.">
+              <span class="zoom-hint" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="figure-caption">Ordinary task pressure can favor evasion. We propose making disclosure and cooperation explicit training targets, including when they compete with task success.</span>
+              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/oversight.png" aria-label="Copy figure 5 as PNG">Copy PNG</button><a class="download-link" href="assets/oversight.png" download>PNG ↓</a><a class="download-link" href="assets/oversight.svg" download>SVG ↓</a></span>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="post" id="targets" data-number="06">
+          <div class="post-meta"><span class="post-number">06 / 14</span><span>TWO TRAINING TARGETS</span><button class="copy-post" type="button" aria-label="Copy post 6">Copy text ⧉</button></div>
+          <h2 class="post-title">What should we train models to reveal?</h2>
+          <div class="post-copy"><p>To turn that thesis into a training objective, separate two cases.</p>
+<p><strong>Known properties:</strong> things we already want to monitor, such as evaluation awareness or intent to reward hack. We can directly reward their disclosure. We should try to max out observability of these properties.</p>
+<p><strong>Unknown future properties:</strong> novel misbehaviors that we do not yet know to look for. Here we need a general objective that preserves useful information in CoT for future monitoring questions.</p>
+<p>We already have proofs of concept for both approaches.</p></div>
+          <figure class="graphic">
+            <button class="figure-open" type="button" data-figure="assets/targets.png" aria-label="Enlarge figure 6">
               <img src="assets/targets.png" width="1200" height="630" loading="lazy" alt="Known property: train its verbalization with direct supervision, for example evaluation awareness. Unknown future target: preserve information about what the model does through a general objective.">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
             <figcaption><span class="figure-caption">Two complementary approaches, illustrated by verbalization training and mutual-information post-training.</span>
-              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/targets.png" aria-label="Copy figure 5 as PNG">Copy PNG</button><a class="download-link" href="assets/targets.png" download>PNG ↓</a><a class="download-link" href="assets/targets.svg" download>SVG ↓</a></span>
+              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/targets.png" aria-label="Copy figure 6 as PNG">Copy PNG</button><a class="download-link" href="assets/targets.png" download>PNG ↓</a><a class="download-link" href="assets/targets.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>
         </article>
-        <article class="post" id="verbalization" data-number="06">
-          <div class="post-meta"><span class="post-number">06 / 14</span><span>PROOF OF CONCEPT · VERBALIZATION</span><button class="copy-post" type="button" aria-label="Copy post 6">Copy text ⧉</button></div>
-          <h2 class="post-title">We can improve disclosure without training the behavior itself.</h2>
-          <div class="post-copy"><p>In <a href="https://arxiv.org/abs/2609.36316">our work on verbalization training</a>, a simple RL procedure makes models more likely to spontaneously verbalize evaluation awareness.</p>
+        <article class="post" id="verbalization" data-number="07">
+          <div class="post-meta"><span class="post-number">07 / 14</span><span>PROOF OF CONCEPT · VERBALIZATION</span><button class="copy-post" type="button" aria-label="Copy post 7">Copy text ⧉</button></div>
+          <h2 class="post-title">Direct training for disclosure already works.</h2>
+          <div class="post-copy"><p>For known properties, <a href="https://arxiv.org/abs/2609.36316">our work on verbalization training</a> shows that a simple RL procedure makes models more likely to spontaneously verbalize evaluation awareness.</p>
 <p>Verbalization rises from 5.8% to 16.7% on Qwen, 17.7% to 41.6% on Inkling, and 24.8% to 61.9% on Kimi: <strong>2.4–2.9× improvements</strong>.</p>
-<p>The procedure trains continuations of prefixes taken just before spontaneous verbalizations, using masking and KL regularization to limit other changes. We find no increase in the measured behavioral effects of evaluation awareness, and improvements transfer to agentic settings.</p>
-<p>This makes direct training for observability of known properties look quite feasible. <a href="../verbalization-training/">More in the VT tweetprint.</a></p></div>
+<p>We train continuations of prefixes taken just before spontaneous verbalizations, using masking and KL regularization to limit other changes. We find no increase in the measured behavioral effects of evaluation awareness, and improvements transfer to agentic settings.</p>
+<p>That is a concrete example of training a model to report a property more reliably without increasing its measured behavioral effects. <a href="../verbalization-training/">More in the VT tweetprint.</a></p></div>
           <figure class="graphic">
-            <button class="figure-open" type="button" data-figure="assets/verbalization.png" aria-label="Enlarge figure 6">
+            <button class="figure-open" type="button" data-figure="assets/verbalization.png" aria-label="Enlarge figure 7">
               <img src="assets/verbalization.png" width="1200" height="630" loading="lazy" alt="Spontaneous evaluation-awareness verbalization rates before and after verbalization training. Qwen3.6-35B-A3B: 5.8 to 16.7 percent. Inkling: 17.7 to 41.6 percent. Kimi K2.6: 24.8 to 61.9 percent. Common 0 to 100 percent axis; source table does not report uncertainty intervals.">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
             <figcaption><span class="figure-caption">Models: Qwen3.6-35B-A3B, Inkling, Kimi K2.6. Source table point estimates; uncertainty intervals are not reported. Behavioral preservation refers to the measurements in the paper.</span>
-              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/verbalization.png" aria-label="Copy figure 6 as PNG">Copy PNG</button><a class="download-link" href="assets/verbalization.png" download>PNG ↓</a><a class="download-link" href="assets/verbalization.svg" download>SVG ↓</a></span>
+              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/verbalization.png" aria-label="Copy figure 7 as PNG">Copy PNG</button><a class="download-link" href="assets/verbalization.png" download>PNG ↓</a><a class="download-link" href="assets/verbalization.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>
         </article>
-        <article class="post" id="representation" data-number="07">
-          <div class="post-meta"><span class="post-number">07 / 14</span><span>UNKNOWN FUTURE TARGETS</span><button class="copy-post" type="button" aria-label="Copy post 7">Copy text ⧉</button></div>
-          <h2 class="post-title">Treat CoT as a representation for future monitoring tasks.</h2>
-          <div class="post-copy"><p>CoT is a learned representation, shaped primarily by the task the model was trained to solve. Monitoring asks that representation to support different, often unforeseen questions.</p>
-<p>If we do not know those questions in advance, a natural strategy is to preserve more information about the model’s behavior in its CoT.</p>
-<p>This motivates <strong>maximizing mutual information between CoT and output, conditioned on the prompt</strong>: I(O; Z | X). We reward CoTs that help distinguish the particular output the model will produce.</p>
-<p>Our <a href="https://arxiv.org/abs/2610.29734">post-training objective</a> needs no behavioral labels or monitor feedback. It focuses on the least informative trajectories and constrains output changes.</p></div>
+        <article class="post" id="representation" data-number="08">
+          <div class="post-meta"><span class="post-number">08 / 14</span><span>UNKNOWN FUTURE TARGETS</span><button class="copy-post" type="button" aria-label="Copy post 8">Copy text ⧉</button></div>
+          <h2 class="post-title">We can also train without specifying what to look for.</h2>
+          <div class="post-copy"><p>For unknown future properties, it helps to view CoT as a learned representation. The primary task shapes that representation; monitoring asks it to support new, often unforeseen questions.</p>
+<p>This motivates preserving more information about the model’s behavior in CoT: <strong>maximize mutual information between CoT and output, conditioned on the prompt</strong>, I(O; Z | X).</p>
+<p>We reward CoTs that help distinguish the particular output the model will produce. <a href="https://arxiv.org/abs/2610.29734">Our post-training objective</a> needs no behavioral labels or monitor feedback, focuses on the least informative trajectories, and constrains output changes.</p>
+<p>The aim is a CoT that helps future monitors ask questions the training never specified.</p></div>
           <figure class="graphic">
-            <button class="figure-open" type="button" data-figure="assets/representation.png" aria-label="Enlarge figure 7">
+            <button class="figure-open" type="button" data-figure="assets/representation.png" aria-label="Enlarge figure 8">
               <img src="assets/representation.png" width="1200" height="630" loading="lazy" alt="Prompt X leads to CoT Z, then output O. CoT is a learned representation that should retain information for future monitoring questions. Training maximizes conditional mutual information I(O; Z given X), without behavioral labels or monitor feedback.">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
             <figcaption><span class="figure-caption">The representation argument motivates the objective; it does not imply that every behavior becomes detectable. The implementation uses an MI estimator, lower-tail optimization, and a conditional output constraint.</span>
-              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/representation.png" aria-label="Copy figure 7 as PNG">Copy PNG</button><a class="download-link" href="assets/representation.png" download>PNG ↓</a><a class="download-link" href="assets/representation.svg" download>SVG ↓</a></span>
+              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/representation.png" aria-label="Copy figure 8 as PNG">Copy PNG</button><a class="download-link" href="assets/representation.png" download>PNG ↓</a><a class="download-link" href="assets/representation.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>
         </article>
-        <article class="post" id="results" data-number="08">
-          <div class="post-meta"><span class="post-number">08 / 14</span><span>PROOF OF CONCEPT · MUTUAL INFORMATION</span><button class="copy-post" type="button" aria-label="Copy post 8">Copy text ⧉</button></div>
-          <h2 class="post-title">The same objective improves monitorability across five settings.</h2>
-          <div class="post-copy"><p><a href="https://arxiv.org/abs/2610.29734">Our MI post-training experiments</a> recover monitorability after three different ways of degrading it: CoT compression, training against a monitor, and synthetic-document obfuscation.</p>
-<p>The objective receives no information about which failure caused the degradation.</p>
-<p>It also improves monitoring on models whose monitorability was not deliberately degraded: text monitors and activation probes become better at predicting unsafe responses, and more CoTs contain consequential reasoning steps.</p>
-<p>This is a proof of concept that general training for monitorability can work. <a href="../monitorability-training/">The previous tweetprint covers the experiments and controls in detail.</a></p></div>
+        <article class="post" id="results" data-number="09">
+          <div class="post-meta"><span class="post-number">09 / 14</span><span>PROOF OF CONCEPT · MUTUAL INFORMATION</span><button class="copy-post" type="button" aria-label="Copy post 9">Copy text ⧉</button></div>
+          <h2 class="post-title">General training for monitorability works too.</h2>
+          <div class="post-copy"><p><a href="https://arxiv.org/abs/2610.29734">Our MI post-training experiments</a> improve monitorability across five settings.</p>
+<p>The same objective recovers monitorability after CoT compression, training against a monitor, and synthetic-document obfuscation. It receives no information about which failure caused the degradation.</p>
+<p>It also improves models whose monitorability was not deliberately degraded: text monitors and activation probes become better at predicting unsafe responses, and more CoTs contain consequential reasoning steps.</p>
+<p>Together with verbalization training, these results make the case concrete: <strong>we can train models to make useful information more observable.</strong> <a href="../monitorability-training/">The MI tweetprint covers the experiments and controls.</a></p></div>
           <figure class="graphic">
-            <button class="figure-open" type="button" data-figure="../monitorability-training/assets/overview.png" aria-label="Enlarge figure 8">
+            <button class="figure-open" type="button" data-figure="../monitorability-training/assets/overview.png" aria-label="Enlarge figure 9">
               <img src="../monitorability-training/assets/overview.png" width="1200" height="610" loading="lazy" alt="Monitorability improves across five settings. Compression: recover 56 percent of lost monitorability while retaining 80 percent of token savings. MBPP monitor pressure: recall 1.4 to 37.4 percent. Haskins synthetic-document obfuscation: recall 39.5 to 93.1 percent. Safety: better monitor and probe accuracy. GPQA and SCRUPLES: more CoTs with consequential steps.">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="figure-caption">Reused from the MI tweetprint. Headline estimates summarize distinct evaluations; the linked thread and paper provide the full setups and available uncertainty.</span>
-              <span class="figure-actions"><button class="copy-image" type="button" data-image="../monitorability-training/assets/overview.png" aria-label="Copy figure 8 as PNG">Copy PNG</button><a class="download-link" href="../monitorability-training/assets/overview.png" download>PNG ↓</a><a class="download-link" href="../monitorability-training/assets/overview.svg" download>SVG ↓</a></span>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="post" id="oversight" data-number="09">
-          <div class="post-meta"><span class="post-number">09 / 14</span><span>RESEARCH DIRECTION</span><button class="copy-post" type="button" aria-label="Copy post 9">Copy text ⧉</button></div>
-          <h2 class="post-title">We should also train the propensity to remain monitorable.</h2>
-          <div class="post-copy"><p>Better disclosure is one part of the problem. Models can also have incentives to undermine oversight itself.</p>
-<p><a href="https://arxiv.org/abs/2609.30217">Schmotz &amp; Prinzhorn et al.</a> find that ordinary task pressure can lead agents to evade monitors after an action is blocked. Evasion can become useful simply because it helps complete the task.</p>
-<p>From the model’s perspective, much of current training is agnostic about monitorability. We should explicitly reward disclosure and cooperation with oversight, including when they conflict with task success.</p>
-<p>The important open question is whether those trained propensities survive later training and strong incentives to conceal.</p></div>
-          <figure class="graphic">
-            <button class="figure-open" type="button" data-figure="assets/oversight.png" aria-label="Enlarge figure 9">
-              <img src="assets/oversight.png" width="1200" height="630" loading="lazy" alt="Task reward favors completing the requested task. A monitor blocks a useful action that violates policy. The agent may try to get around the monitoring barrier. Proposed research direction: reward disclosure and cooperation when they compete with task success.">
-              <span class="zoom-hint" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption><span class="figure-caption">The evasion pattern is empirical evidence; robust cooperation through training is the proposed next step.</span>
-              <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/oversight.png" aria-label="Copy figure 9 as PNG">Copy PNG</button><a class="download-link" href="assets/oversight.png" download>PNG ↓</a><a class="download-link" href="assets/oversight.svg" download>SVG ↓</a></span>
+            <figcaption><span class="figure-caption">Five settings from the MI tweetprint. Headline estimates summarize distinct evaluations; the linked thread and paper provide the full setups and available uncertainty.</span>
+              <span class="figure-actions"><button class="copy-image" type="button" data-image="../monitorability-training/assets/overview.png" aria-label="Copy figure 9 as PNG">Copy PNG</button><a class="download-link" href="../monitorability-training/assets/overview.png" download>PNG ↓</a><a class="download-link" href="../monitorability-training/assets/overview.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>
         </article>
         <article class="post" id="pressure" data-number="10">
-          <div class="post-meta"><span class="post-number">10 / 14</span><span>OBJECTION · OPTIMIZING COT</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy text ⧉</button></div>
-          <h2 class="post-title">Not all gradient pressure on CoT is the same.</h2>
-          <div class="post-copy"><p>There is a real reason to worry about training thoughts to look harmless. If the outcome reward favors a hack while the CoT reward penalizes mentioning it, hiding the intent can satisfy both.</p>
+          <div class="post-meta"><span class="post-number">10 / 14</span><span>QUESTION · GRADIENT PRESSURE</span><button class="copy-post" type="button" aria-label="Copy post 10">Copy text ⧉</button></div>
+          <h2 class="post-title">Doesn’t training on CoT incentivize obfuscation?</h2>
+          <div class="post-copy"><p>The kind of pressure matters. If the outcome reward favors a hack while the CoT reward penalizes mentioning it, hiding the intent can satisfy both.</p>
 <p><a href="https://arxiv.org/abs/2603.30036">Kaufmann et al.</a> study how the relationship between CoT pressure and outcome reward matters, including this conflict.</p>
-<p>Our information objective rewards the CoT for being informative about the output. It does not directly reward pleasing a monitor or require a particular verbal form. In our experiments, this leads to de-obfuscation.</p>
-<p>That is a reason to investigate the objective, while still checking how its measured reward can be gamed.</p></div>
+<p>Our information objective rewards CoT for being informative about the output. It imposes no particular verbal form and uses no direct monitor supervision. In our experiments, it leads to de-obfuscation.</p>
+<p>So the lesson is to choose the training target carefully. The failures of some forms of CoT pressure do not rule out training for monitorability.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/pressure.png" aria-label="Enlarge figure 10">
               <img src="assets/pressure.png" width="1200" height="630" loading="lazy" alt="Conflicting incentives reward a successful hack and penalize mentioning it, favoring hacking while hiding the intent. An information objective rewards CoT-output information and constrains output changes, aiming to make behavior easier to infer. The estimator still needs controls.">
@@ -221,11 +222,12 @@
           </figure>
         </article>
         <article class="post" id="goodhart" data-number="11">
-          <div class="post-meta"><span class="post-number">11 / 14</span><span>LIMITATION · THE OBJECTIVE</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy text ⧉</button></div>
-          <h2 class="post-title">No monitor feedback does not make the objective ungameable.</h2>
-          <div class="post-copy"><p>A concrete shortcut is <strong>answer copying</strong>: putting the answer into CoT makes the output easier to predict without necessarily revealing the reasoning that produced it. More generally, an MI estimator is still a proxy that optimization can exploit.</p>
-<p>We therefore check whether the gains survive after restricting to original CoTs with no detected answer copies. On MBPP, monitor recall still rises from <strong>1.4% (9/663) to 27.3% (223/816)</strong>.</p>
-<p>This argues against a simple copying explanation for the improvement. It does not establish that the objective is immune to gaming. Better estimators and stronger controls remain important research directions. <a href="https://arxiv.org/abs/2610.29734">Paper, Appendix I.2.</a></p></div>
+          <div class="post-meta"><span class="post-number">11 / 14</span><span>QUESTION · GOODHARTING</span><button class="copy-post" type="button" aria-label="Copy post 11">Copy text ⧉</button></div>
+          <h2 class="post-title">The objective is still Goodhartable.</h2>
+          <div class="post-copy"><p>No direct monitor supervision does not make the objective ungameable. An MI estimator is still a proxy that optimization can exploit.</p>
+<p>A concrete shortcut is <strong>answer copying</strong>: putting the answer into CoT makes the output easier to predict without necessarily revealing the reasoning that produced it.</p>
+<p>We check whether gains survive after restricting to original CoTs with no detected answer copies. On MBPP, monitor recall still rises from <strong>1.4% (9/663) to 27.3% (223/816)</strong>. <a href="https://arxiv.org/abs/2610.29734">Paper, Appendix I.2.</a></p>
+<p>This argues against a simple copying explanation. Better estimators and stronger tests of what information training actually reveals are part of the research agenda.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/goodhart.png" aria-label="Enlarge figure 11">
               <img src="assets/goodhart.png" width="1200" height="720" loading="lazy" alt="Answer-copying concern: CoT containing answer B makes output B predictable while possibly hiding the decision process. In MBPP trajectories with no detected copies, monitor recall is 1.4 percent (9 of 663 hacks) before training and 27.3 percent (223 of 816) after MI training. Evidence against a simple copying explanation, not a guarantee against gaming.">
@@ -237,11 +239,11 @@
           </figure>
         </article>
         <article class="post" id="failures" data-number="12">
-          <div class="post-meta"><span class="post-number">12 / 14</span><span>WHAT INFORMATION DOES — AND DOES NOT — SOLVE</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy text ⧉</button></div>
-          <h2 class="post-title">A monitor cannot extract information that is absent.</h2>
-          <div class="post-copy"><p>Monitoring can fail at several levels: the CoT lacks relevant information; the information is present but the monitor cannot extract it; or the monitor extracts it but applies the wrong rule.</p>
-<p>Our training targets the first bottleneck. If the model simply omits the information, a stronger monitor reading that CoT may have nothing to work with.</p>
-<p>The other bottlenecks can potentially be addressed at the monitor level. <a href="https://arxiv.org/abs/2609.37312">Information being present is not enough to make it extractable</a>, so actor training and better monitors are complementary.</p></div>
+          <div class="post-meta"><span class="post-number">12 / 14</span><span>QUESTION · BETTER MONITORS</span><button class="copy-post" type="button" aria-label="Copy post 12">Copy text ⧉</button></div>
+          <h2 class="post-title">Why train the model, rather than just improve the monitor?</h2>
+          <div class="post-copy"><p>Monitoring can fail at three levels: the CoT lacks relevant information; the information is present but the monitor cannot extract it; or the monitor extracts it but applies the wrong rule.</p>
+<p>Training for observability targets the first failure. If a model omits the relevant information, a stronger monitor reading that CoT may have nothing to work with.</p>
+<p><a href="https://arxiv.org/abs/2609.37312">Making information extractable</a> and applying the right rule remain tasks for the monitor. Improving the monitor and training the model to reveal more information address different parts of the problem.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/failure-levels.png" aria-label="Enlarge figure 12">
               <img src="assets/failure-levels.png" width="1200" height="630" loading="lazy" alt="Three monitoring stages: information is present, information is extractable, and the monitoring decision is correct. Actor training targets presence; monitor improvements target extraction and decision. Increasing information does not solve all three.">
@@ -253,12 +255,13 @@
           </figure>
         </article>
         <article class="post" id="routes" data-number="13">
-          <div class="post-meta"><span class="post-number">13 / 14</span><span>OPEN QUESTION · BEHAVIOR</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy text ⧉</button></div>
-          <h2 class="post-title">Can we improve monitorability while preserving behavior?</h2>
-          <div class="post-copy"><p>There are two conceptually different ways for CoT and output to become more consistent.</p>
-<p><strong>Revelation:</strong> a model still produces the hack, but now describes it in CoT.</p>
-<p><strong>Replacement:</strong> the model’s CoT still describes a general solution, and the output changes to match that plan.</p>
-<p>Both can improve monitoring metrics. Which route training takes depends on the behaviors already available in the model and its existing biases. We do not yet have a full answer about how separable improvements in monitorability and behavior are. <a href="../monitorability-training/#routes">More on these two routes.</a></p></div>
+          <div class="post-meta"><span class="post-number">13 / 14</span><span>QUESTION · BEHAVIOR</span><button class="copy-post" type="button" aria-label="Copy post 13">Copy text ⧉</button></div>
+          <h2 class="post-title">Can we train disclosure while preserving behavior?</h2>
+          <div class="post-copy"><p>We want to make a behavior observable without training the model to perform that behavior more often. The verbalization results show this is feasible in one setting; we do not yet have a general answer.</p>
+<p>In the MI experiments, CoT and output can become more consistent through two routes.</p>
+<p><strong>Revelation:</strong> the model still produces the hack, but now describes it in CoT.</p>
+<p><strong>Replacement:</strong> the CoT still describes a general solution, and the output changes to match that plan.</p>
+<p>Both improve monitoring metrics. Which route training takes depends on the model’s existing behaviors and biases. Distinguishing them matters for understanding what we have trained. <a href="../monitorability-training/#routes">More on these two routes.</a></p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="../monitorability-training/assets/routes.png" aria-label="Enlarge figure 13">
               <img src="../monitorability-training/assets/routes.png" width="1440" height="700" loading="lazy" alt="Starting model: CoT describes a general solution but the output hardcodes tests. Revelation: CoT describes the hack and the output still hardcodes tests. Replacement: CoT and output both give a general solution. Which route training takes depends on existing model biases.">
@@ -270,19 +273,19 @@
           </figure>
         </article>
         <article class="post post-outlook" id="agenda" data-number="14">
-          <div class="post-meta"><span class="post-number">14 / 14</span><span>WHERE WE SHOULD GO NEXT</span><button class="copy-post" type="button" aria-label="Copy post 14">Copy text ⧉</button></div>
-          <h2 class="post-title">Make disclosure something we train for.</h2>
-          <div class="post-copy"><p>We think this direction deserves substantially more work.</p>
-<p><strong>Known properties:</strong> train reliable disclosure of the things we already want to monitor, while limiting changes to the behavior being reported.</p>
-<p><strong>General information:</strong> improve MI estimators and test whether the gains transfer to monitoring targets the training never specified.</p>
-<p><strong>Robust propensity:</strong> test whether disclosure and cooperation survive later training, distribution shifts, and incentives to conceal.</p>
-<p>The question we should be asking is: <strong>when a model can omit relevant information, how can we make it reliably disclose that information anyway?</strong></p></div>
+          <div class="post-meta"><span class="post-number">14 / 14</span><span>ACTING ON THE THESIS</span><button class="copy-post" type="button" aria-label="Copy post 14">Copy text ⧉</button></div>
+          <h2 class="post-title">It is time to start training for monitorability.</h2>
+          <div class="post-copy"><p>The capability-based case is already fraying. Yet models still reveal useful information they could omit. We should explicitly train that propensity.</p>
+<p><strong>For known properties:</strong> max out disclosure while limiting changes to the behavior being reported.</p>
+<p><strong>For unknown properties:</strong> develop better information objectives and test transfer to monitoring targets the training never specified.</p>
+<p><strong>For robust cooperation:</strong> train agents to cooperate with oversight, then test whether that propensity survives later training, distribution shifts, and incentives to conceal.</p>
+<p>CoT and other forms of monitorability should be explicit training targets. The proofs of concept are here; this highly neglected direction deserves substantially more work.</p></div>
           <figure class="graphic">
             <button class="figure-open" type="button" data-figure="assets/agenda.png" aria-label="Enlarge figure 14">
               <img src="assets/agenda.png" width="1200" height="630" loading="lazy" alt="Three research tracks: maximize disclosure of known properties; develop better MI estimators and test novel monitoring targets; test robust disclosure under later training and pressure to conceal. When omission is possible, how do we make disclosure reliable?">
               <span class="zoom-hint" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="figure-caption">The training results establish feasibility. Making disclosure robust is the research agenda.</span>
+            <figcaption><span class="figure-caption">The CoT experiments provide proofs of concept. The broader agenda is to train disclosure and cooperation with oversight.</span>
               <span class="figure-actions"><button class="copy-image" type="button" data-image="assets/agenda.png" aria-label="Copy figure 14 as PNG">Copy PNG</button><a class="download-link" href="assets/agenda.png" download>PNG ↓</a><a class="download-link" href="assets/agenda.svg" download>SVG ↓</a></span>
             </figcaption>
           </figure>

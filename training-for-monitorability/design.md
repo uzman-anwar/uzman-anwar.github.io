@@ -4,28 +4,28 @@ Source: Usman Anwar and Tim B Bakker’s LessWrong draft, post `dHZCRm3BenWJtvhf
 
 ## High-level design
 
-The central claim is that we already depend on models’ propensity to disclose information they could omit. Training that propensity is a neglected research direction. The two papers are evidence for this argument; the thread should not become another summary of the MI paper.
+The author's revised opening in the Google Doc sets the argument: CoT monitorability is already in a bad state; the capability-based case is fraying; most practical value comes from models' propensity to “yap”; this makes monitorability targetable through training. Preserve that opening. The broader thesis includes CoT and other forms of monitorability; the two research examples specifically concern CoT.
 
-Four movements: the capability-based case is weakening (1–3); disclosure remains valuable (4–5); two approaches and their evidence (6–8); incentives, limitations, and a research agenda (9–14). Each numbered post has one main claim and a visible, independently exportable visual.
+Posts 2–3 establish the current problem and the two weakened capability assumptions. Post 4 explains why monitoring still has value. Post 5 draws the training conclusion before introducing methods. Posts 6–9 show how to act on it, with two proofs of concept. Posts 10–13 address the concrete questions about training, Goodharting, information, and behavior. Post 14 returns to the opening thesis and specifies the work it calls for.
 
 ## Visual design, before drafting prose
 
 | Post | Claim and role in the argument | Visual |
 |---|---|---|
-| 01 | It is time to train for monitorability. | Large thesis heading; illustrative internal evaluation awareness → disclosure in CoT. End with the open question of making disclosure reliable even when omission is possible. |
-| 02 | The capability-based basis for trust is already weakening. | Two separate evidence panels: Astra’s covert sandbagging and Argon’s undetected sabotage. Different tasks and metrics; no comparative bar chart. |
-| 03 | Consequential tasks can require little CoT. | Argon’s LinuxArena side-task completion: 82% without thinking, 85% with thinking. Large point estimates, plus three consequential task examples. |
-| 04 | Ability to conceal and default disclosure can coexist. | Two branches from the same model: default transparent reasoning / elicited evasion. This distinction is the conceptual pivot. |
-| 05 | Train observability of both known and unknown targets. | Fork: known property → direct verbalization training; unknown future target → preserve information. |
-| 06 | Known properties can become more observable. | Three-model paired bars for evaluation-awareness verbalization, common 0–100% axis. Reuse the previous VT tweetprint’s source data. |
-| 07 | Unknown targets motivate an information-preserving representation. | CoT between a primary task and future monitoring questions; conditional MI objective. No invented quantitative result. |
-| 08 | MI post-training provides proof of concept. | Reuse the approved five-setting overview from the previous tweetprint. Keep the known scope and experimental nature in the text. |
-| 09 | Training should reinforce the propensity to cooperate with oversight. | Task pressure → monitor blocks action → retry/evasion; proposed training intervention at the incentive, visibly labeled as a research direction. |
-| 10 | The kind of CoT pressure matters. | Conflicting rewards: outcome rewards a hack, CoT penalty rewards hiding its mention. Contrast with information reward linking CoT and output. |
-| 11 | The objective is Goodhartable; answer copying is a concrete concern. | Copying shortcut on top; independent no-copy MBPP recall comparison underneath (9/663 vs 223/816). Distinguish measured controls from a guarantee. |
-| 12 | Monitoring can fail before the monitor ever gets a useful signal. | Three-stage pipeline: information present → extractable → correct decision. Mark actor training at stage 1 and monitor improvements at 2–3. |
-| 13 | Monitorability can improve through revelation or replacement. | Reuse the approved two-route schematic; preserve the open question about behavioral change. |
-| 14 | Build a serious training agenda around disclosure. | Three research tracks: known targets, general information, robust propensity. End with the central question. |
+| 01 | It is about time to train CoT and other forms of monitorability. | Thesis and three linked panels: capability-based trust is fraying → useful disclosure remains → train that propensity. |
+| 02 | Monitor evasion is already here. | Two separate evidence panels: Astra's covert sandbagging and Argon's undetected sabotage. Different tasks and metrics; no comparative bar chart. |
+| 03 | Consequential tasks can require little CoT. | Argon's LinuxArena completion: 82% without thinking, 85% with thinking. Two consequential task examples. |
+| 04 | Most practical value comes from propensity to yap. | The same capable model discloses by default but can omit information when evasion is elicited. Useful disclosure need not be computationally necessary. |
+| 05 | A propensity is something we can train. | Task pressure → monitor blocks action → evasion; explicit training for disclosure and cooperation targets this incentive. |
+| 06 | Train observability of known and unknown targets. | Known property → direct verbalization training; unknown future target → preserve information. |
+| 07 | Direct training for disclosure already works. | Three-model paired bars for evaluation-awareness verbalization, common 0–100% axis. |
+| 08 | Unknown targets motivate retaining information. | CoT between a primary task and future monitoring questions; conditional MI objective. |
+| 09 | General training for monitorability works too. | Approved five-setting MI overview. The result is evidence for the thesis, not a second paper summary. |
+| 10 | The kind of CoT pressure matters. | Conflicting outcome/CoT rewards favor concealment; information reward links CoT and output. |
+| 11 | The objective is Goodhartable; answer copying is a concrete concern. | Copying shortcut; no-copy MBPP recall comparison (9/663 vs 223/816). |
+| 12 | Stronger monitors cannot recover absent information. | Information present → extractable → correct decision. Actor training targets stage 1. |
+| 13 | Preserve the behavior being reported as far as possible. | Approved revelation/replacement schematic. |
+| 14 | Act on the opening thesis. | Explicit training for disclosure and cooperation: known properties, general information, robust propensity. |
 
 ## Style and delivery
 

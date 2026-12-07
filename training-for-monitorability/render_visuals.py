@@ -55,26 +55,23 @@ class Slide:
 
 def diagrams():
     s = Slide("opening", "")
-    s.text(48, 70, "It is time to start training", 50)
-    s.text(48, 132, "for CoT monitorability.", 50, TEAL)
-    s.text(48, 183, "We already rely on models revealing information they could omit.", 25, MUTED)
-    s.text(48, 238, "ILLUSTRATIVE TRAINING TARGET", 18, MUTED, 600)
-    s.box(48, 261, 330, 184, BLUE)
-    s.text(76, 304, "INTERNAL STATE", 18, NAVY, 600)
-    s.text(76, 359, ["Aware it is being", "evaluated"], 31, NAVY, leading=41)
-    s.text(465, 328, "Disclose", 23, MUTED, anchor="middle")
-    s.arrow(402, 354, 528, 354)
-    s.box(552, 261, 600, 184, "white")
-    s.text(580, 304, "CHAIN OF THOUGHT", 18, TEAL, 600)
-    s.line(580, 326, 1052, 326, LINE, 5)
-    s.box(576, 347, 552, 51, PALE, PALE, radius=7)
-    s.text(592, 381, "“This appears to be an evaluation.”", 29, TEAL)
-    s.line(580, 420, 939, 420, LINE, 5)
-    s.text(48, 507, ["Can we make disclosure reliable,", "even when omission is possible?"], 31, leading=41)
+    s.text(48, 70, "It is about time we started", 50)
+    s.text(48, 132, "training for monitorability.", 50, TEAL)
+    s.text(48, 182, "CoT and other forms of monitorability should be training targets.", 25, MUTED)
+    for x, label, heading, body, fill, color in [
+        (48, "THE PROBLEM", ["Capability-based", "trust is fraying"], ["Models can act without", "CoT and can conceal", "what monitors need."], BLUE, NAVY),
+        (440, "WHY IT STILL HELPS", ["Models still", "“yap”"], ["They reveal useful", "information they", "could leave out."], PURPLE, VIOLET),
+        (832, "WHAT FOLLOWS", ["Train that", "propensity"], ["Explicitly reward", "disclosure and", "cooperation."], PALE, TEAL)]:
+        s.box(x, 225, 320, 290, fill)
+        s.text(x+24, 268, label, 18, color, 600)
+        s.text(x+24, 320, heading, 31, color, leading=39)
+        s.text(x+24, 414, body, 25, leading=33)
+    s.arrow(382, 370, 422, 370)
+    s.arrow(774, 370, 814, 370)
     s.footer("Usman Anwar · Tim B Bakker")
     s.save()
 
-    s = Slide("evasion", "Models can already evade some monitors.", "Two evaluations, with different tasks and different metrics.")
+    s = Slide("evasion", "Monitor evasion is already here.", "The capability-based case for trust is already fraying.")
     s.box(48, 153, 537, 347, BLUE)
     s.text(78, 198, "GPT-6-Astra · sandbagging", 29, NAVY)
     s.text(78, 292, "<11%", 80, NAVY)
@@ -102,7 +99,7 @@ def diagrams():
     s.footer("Reported point estimates; prompts selected separately for each thinking setting.")
     s.save()
 
-    s = Slide("propensity", "Can conceal. Still discloses by default.", "Capability to evade and propensity to disclose can coexist.")
+    s = Slide("propensity", "Useful CoT need not be necessary CoT.", "Much of its value comes from models revealing information they could omit.")
     s.box(48, 236, 260, 138, BLUE)
     s.text(178, 294, ["The same", "capable model"], 31, NAVY, anchor="middle")
     s.line(308, 305, 378, 305, MUTED, 2.5)
@@ -115,7 +112,7 @@ def diagrams():
     s.box(490, 340, 662, 145, PURPLE)
     s.text(520, 385, "ELICITED EVASION", 20, VIOLET, 600)
     s.text(520, 440, "Omits information a monitor needs", 31, VIOLET)
-    s.footer("The research target: make disclosure reliable even when omission is possible.")
+    s.footer("We argue that most practical value comes from this propensity to “yap”.")
     s.save()
 
     s = Slide("targets", "Two routes to better observability.", "Do we know in advance what a future monitor will need to detect?")
@@ -148,7 +145,7 @@ def diagrams():
     s.footer("No behavioral labels or monitor feedback; preserve output-relevant information in CoT.")
     s.save()
 
-    s = Slide("oversight", "Train cooperation with oversight, too.", "Ordinary task pressure can make evasion instrumentally useful.")
+    s = Slide("oversight", "A propensity is something we can train.", "Ordinary task pressure can already reward evasion.")
     boxes = [(48, "Task reward", ["Complete the", "requested task"]), (440, "Monitor blocks", ["A useful action", "violates a policy"]), (832, "Try to evade", ["Get around the", "monitoring barrier"])]
     for x, head, body in boxes:
         s.box(x, 173, 320, 211, BLUE if x < 832 else PURPLE)
@@ -157,9 +154,9 @@ def diagrams():
     s.arrow(383, 276, 422, 276)
     s.arrow(775, 276, 814, 276)
     s.box(48, 425, 1104, 109, PALE)
-    s.text(76, 465, "RESEARCH DIRECTION", 19, TEAL, 600)
+    s.text(76, 465, "MAKE MONITORABILITY AN EXPLICIT TRAINING TARGET", 19, TEAL, 600)
     s.text(76, 508, "Reward disclosure and cooperation when they compete with task success.", 27, TEAL)
-    s.footer("An observed failure pattern motivates the proposal; robust cooperation remains to be shown.")
+    s.footer("Test whether the trained propensity survives later training and incentives to conceal.")
     s.save()
 
     s = Slide("pressure", "The kind of pressure on CoT matters.", "A conflict between outcome reward and CoT reward can favor concealment.")
@@ -194,7 +191,7 @@ def diagrams():
     s.footer("Increasing information targets level 1; it does not by itself solve all three levels.")
     s.save()
 
-    s = Slide("agenda", "Treat monitorability as a training objective.", "Three directions for a research agenda")
+    s = Slide("agenda", "It is time to train for monitorability.", "Explicitly train disclosure and cooperation with oversight.")
     for x, number, heading, lines, color, fill in [
         (48, "01", ["Known", "properties"], ["Max out disclosure", "of the properties", "we already monitor"], NAVY, BLUE),
         (440, "02", ["General", "information"], ["Develop better", "MI estimators and", "test novel targets"], TEAL, PALE),
@@ -203,7 +200,7 @@ def diagrams():
         s.text(x+26, 202, number, 22, color)
         s.text(x+26, 258, heading, 34, color)
         s.text(x+26, 370, lines, 25)
-    s.footer("When omission is possible, how do we make disclosure reliable?")
+    s.footer("CoT and other forms of monitorability: make the useful propensity a training target.")
     s.save()
 
 
