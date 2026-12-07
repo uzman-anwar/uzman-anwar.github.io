@@ -12,7 +12,7 @@ Four movements: the capability-based case is weakening (1–3); disclosure remai
 
 | Post | Claim and role in the argument | Visual |
 |---|---|---|
-| 01 | It is time to train for monitorability. | Opening slide: “Can omit” → “Still discloses”; research question beneath. |
+| 01 | It is time to train for monitorability. | Large thesis heading; illustrative internal evaluation awareness → disclosure in CoT. End with the open question of making disclosure reliable even when omission is possible. |
 | 02 | The capability-based basis for trust is already weakening. | Two separate evidence panels: Astra’s covert sandbagging and Argon’s undetected sabotage. Different tasks and metrics; no comparative bar chart. |
 | 03 | Consequential tasks can require little CoT. | Argon’s LinuxArena side-task completion: 82% without thinking, 85% with thinking. Large point estimates, plus three consequential task examples. |
 | 04 | Ability to conceal and default disclosure can coexist. | Two branches from the same model: default transparent reasoning / elicited evasion. This distinction is the conceptual pivot. |
