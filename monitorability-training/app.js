@@ -1,7 +1,6 @@
 "use strict";
 
 const toast = document.querySelector(".toast");
-const postCount = document.querySelectorAll(".post").length;
 let toastTimer;
 
 function notify(message) {
@@ -12,13 +11,22 @@ function notify(message) {
 }
 
 function postText(post) {
-  // Keep copied text in sync with the visible post.
-  const parts = [...post.querySelectorAll(".post-title, .post-copy, .model-quote")].map(el =>
-    el.matches(".model-quote")
-      ? `${el.querySelector("h3").textContent.trim()}: ${el.querySelector("blockquote").textContent.trim()}`
-      : el.innerText.trim()
-  );
-  return `${Number(post.dataset.number)}/${postCount}\n\n${parts.join("\n\n")}`;
+  const body = post.querySelector(".post-copy").cloneNode(true);
+  body.querySelectorAll("a[data-expand-url]").forEach(link => link.replaceWith(link.href));
+  body.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+
+  const blocks = [...post.querySelectorAll(".post-title"), ...body.children];
+  const paragraphs = blocks.map(block => {
+    if (!block.matches("ol, ul")) return block.textContent.trim();
+    const ordered = block.matches("ol");
+    const items = [...block.children].map((item, index) => {
+      const marker = ordered ? `${index + 1}.` : "-";
+      return `${marker} ${item.textContent.trim()}`;
+    });
+    return items.join(ordered ? "\n\n" : "\n");
+  });
+  if (post.dataset.prefix) paragraphs.unshift(post.dataset.prefix);
+  return paragraphs.join("\n\n");
 }
 
 function threadText() {
@@ -38,7 +46,7 @@ document.querySelectorAll(".copy-post").forEach(button => {
   button.addEventListener("click", () => copyText(postText(button.closest(".post")), "Post copied."));
 });
 document.querySelectorAll(".copy-thread").forEach(button => {
-  button.addEventListener("click", () => copyText(threadText(), `All ${postCount} posts copied. Graphics are available separately.`));
+  button.addEventListener("click", () => copyText(threadText(), "Thread copied."));
 });
 document.querySelectorAll(".download-thread").forEach(button => {
   button.addEventListener("click", () => {
