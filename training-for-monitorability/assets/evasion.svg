@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="none" stroke="#65736D" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="100%" fill="white"/>
+<text x="48" y="64.0" font-family="Arial, Liberation Sans, sans-serif" font-size="38" font-weight="400" text-anchor="start" fill="#17251F">Models can already evade some monitors.</text>
+<text x="48" y="106.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#65736D">Two evaluations, with different tasks and different metrics.</text>
+<rect x="48" y="153" width="537" height="347" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="78" y="198.0" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#2E4780">GPT-6-Astra · sandbagging</text>
+<text x="78" y="292.0" font-family="Arial, Liberation Sans, sans-serif" font-size="80" font-weight="400" text-anchor="start" fill="#2E4780">&lt;11%</text>
+<text x="78" y="342.0" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#17251F">CoT monitor recall</text>
+<text x="78" y="382.6" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#17251F">on WMDP sandbagging</text>
+<text x="78" y="447.0" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#65736D">Explicit instruction to evade detection</text>
+<rect x="615" y="153" width="537" height="347" rx="16" fill="#F3EFF9" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="645" y="198.0" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#8064C4">Argon · LinuxArena sabotage</text>
+<text x="645" y="292.0" font-family="Arial, Liberation Sans, sans-serif" font-size="80" font-weight="400" text-anchor="start" fill="#8064C4">45.5%</text>
+<text x="645" y="342.0" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#17251F">Successful sabotage</text>
+<text x="645" y="382.6" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#17251F">without detection</text>
+<text x="645" y="447.0" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#65736D">Best elicitation; realistic combined</text>
+<text x="645" y="477.8" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#65736D">CoT + action monitor</text>
+<path d="M48,575 L1152,575" stroke="#DBE4DF" stroke-width="2" fill="none"/>
+<text x="48" y="606.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#65736D">Elicited evasion in specific evaluations; these are not deployment-wide failure rates.</text></svg>

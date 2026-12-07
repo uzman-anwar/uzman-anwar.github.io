@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="none" stroke="#65736D" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="100%" fill="white"/>
+<text x="48" y="64.0" font-family="Arial, Liberation Sans, sans-serif" font-size="38" font-weight="400" text-anchor="start" fill="#17251F">Train cooperation with oversight, too.</text>
+<text x="48" y="106.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#65736D">Ordinary task pressure can make evasion instrumentally useful.</text>
+<rect x="48" y="173" width="320" height="211" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="74" y="222.0" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="400" text-anchor="start" fill="#2E4780">Task reward</text>
+<text x="74" y="284.0" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">Complete the</text>
+<text x="74" y="321.8" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">requested task</text>
+<rect x="440" y="173" width="320" height="211" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="466" y="222.0" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="400" text-anchor="start" fill="#2E4780">Monitor blocks</text>
+<text x="466" y="284.0" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">A useful action</text>
+<text x="466" y="321.8" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">violates a policy</text>
+<rect x="832" y="173" width="320" height="211" rx="16" fill="#F3EFF9" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="858" y="222.0" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="400" text-anchor="start" fill="#8064C4">Try to evade</text>
+<text x="858" y="284.0" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">Get around the</text>
+<text x="858" y="321.8" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#17251F">monitoring barrier</text>
+<path d="M383,276 L422,276" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M775,276 L814,276" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="48" y="425" width="1104" height="109" rx="16" fill="#EFF6F1" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="76" y="465.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#008B78">RESEARCH DIRECTION</text>
+<text x="76" y="508.0" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#008B78">Reward disclosure and cooperation when they compete with task success.</text>
+<path d="M48,575 L1152,575" stroke="#DBE4DF" stroke-width="2" fill="none"/>
+<text x="48" y="606.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#65736D">An observed failure pattern motivates the proposal; robust cooperation remains to be shown.</text></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="none" stroke="#65736D" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="100%" fill="white"/>
+<text x="48" y="64.0" font-family="Arial, Liberation Sans, sans-serif" font-size="38" font-weight="400" text-anchor="start" fill="#17251F">Can conceal. Still discloses by default.</text>
+<text x="48" y="106.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#65736D">Capability to evade and propensity to disclose can coexist.</text>
+<rect x="48" y="236" width="260" height="138" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="178" y="294.0" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="400" text-anchor="middle" fill="#2E4780">The same</text>
+<text x="178" y="337.4" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="400" text-anchor="middle" fill="#2E4780">capable model</text>
+<path d="M308,305 L378,305" stroke="#65736D" stroke-width="2.5" fill="none"/>
+<path d="M378,224 L378,412" stroke="#65736D" stroke-width="2.5" fill="none"/>
+<path d="M378,224 L465,224" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M378,412 L465,412" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="490" y="153" width="662" height="145" rx="16" fill="#EFF6F1" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="520" y="198.0" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#008B78">DEFAULT BEHAVIOR</text>
+<text x="520" y="253.0" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#008B78">Externalizes useful reasoning</text>
+<rect x="490" y="340" width="662" height="145" rx="16" fill="#F3EFF9" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="520" y="385.0" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#8064C4">ELICITED EVASION</text>
+<text x="520" y="440.0" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="400" text-anchor="start" fill="#8064C4">Omits information a monitor needs</text>
+<path d="M48,575 L1152,575" stroke="#DBE4DF" stroke-width="2" fill="none"/>
+<text x="48" y="606.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#65736D">The research target: make disclosure reliable even when omission is possible.</text></svg>

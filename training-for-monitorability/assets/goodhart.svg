@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="518.4pt" viewBox="0 0 864 518.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T12:24:33.070960</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 518.4
+L 864 518.4
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 207.36 412.128
+L 803.52 412.128
+L 803.52 279.936
+L 207.36 279.936
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 207.36 412.128
+L 207.36 279.936
+" clip-path="url(#p173cb5477c)" style="fill: none; stroke: #dbe4df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #65736d" x="207.36" y="434.447687" transform="rotate(-0 207.36 434.447687)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 356.4 412.128
+L 356.4 279.936
+" clip-path="url(#p173cb5477c)" style="fill: none; stroke: #dbe4df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #65736d" x="356.4" y="434.447687" transform="rotate(-0 356.4 434.447687)">25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 505.44 412.128
+L 505.44 279.936
+" clip-path="url(#p173cb5477c)" style="fill: none; stroke: #dbe4df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #65736d" x="505.44" y="434.447687" transform="rotate(-0 505.44 434.447687)">50</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 654.48 412.128
+L 654.48 279.936
+" clip-path="url(#p173cb5477c)" style="fill: none; stroke: #dbe4df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #65736d" x="654.48" y="434.447687" transform="rotate(-0 654.48 434.447687)">75</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 803.52 412.128
+L 803.52 279.936
+" clip-path="url(#p173cb5477c)" style="fill: none; stroke: #dbe4df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #65736d" x="803.52" y="434.447687" transform="rotate(-0 803.52 434.447687)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: end; fill: #65736d" x="197.36" y="311.592335" transform="rotate(-0 197.36 311.592335)">Before</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: end; fill: #65736d" x="197.36" y="392.791352" transform="rotate(-0 197.36 392.791352)">After MI training</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 207.36 324.920256
+L 215.70624 324.920256
+L 215.70624 285.944727
+L 207.36 285.944727
+z
+" clip-path="url(#p173cb5477c)" style="fill: #c4d9cb"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #17251f" x="222.86016" y="310.087179" transform="rotate(-0 222.86016 310.087179)">1.4%  (9/663)</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 207.36 406.119273
+L 370.11168 406.119273
+L 370.11168 367.143744
+L 207.36 367.143744
+z
+" clip-path="url(#p173cb5477c)" style="fill: #008b78"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #17251f" x="377.2656" y="391.286196" transform="rotate(-0 377.2656 391.286196)">27.3%  (223/816)</text>
+   </g>
+  </g>
+  <g id="patch_5">
+   <path d="M 47.52 173.664
+L 816.48 173.664
+Q 829.44 173.664 829.44 165.888
+L 829.44 108.864
+Q 829.44 101.088 816.48 101.088
+L 47.52 101.088
+Q 34.56 101.088 34.56 108.864
+L 34.56 165.888
+Q 34.56 173.664 47.52 173.664
+z
+" style="fill: #fcf2ee; stroke: #dbe4df; stroke-linejoin: miter"/>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 27px; font-family: 'Liberation Sans'; text-anchor: start; fill: #17251f" x="34.56" y="41.472" transform="rotate(-0 34.56 41.472)">The objective is still Goodhartable.</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 17px; font-family: 'Liberation Sans'; text-anchor: start; fill: #65736d" x="34.56" y="71.5392" transform="rotate(-0 34.56 71.5392)">Answer copying can inflate a CoT–output information score.</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 22px; font-family: 'Liberation Sans'; text-anchor: start; fill: #b85f49" x="56.16" y="132.7104" transform="rotate(-0 56.16 132.7104)">CoT: … answer B …</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 27px; font-family: 'Liberation Sans'; text-anchor: start; fill: #65736d" x="393.12" y="132.7104" transform="rotate(-0 393.12 132.7104)">→</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 22px; font-family: 'Liberation Sans'; text-anchor: start; fill: #b85f49" x="466.56" y="132.7104" transform="rotate(-0 466.56 132.7104)">Output: B</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 16px; font-family: 'Liberation Sans'; text-anchor: start; fill: #65736d" x="56.16" y="160.704" transform="rotate(-0 56.16 160.704)">The answer is predictable; the decision process may still be hidden.</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 21px; font-family: 'Liberation Sans'; text-anchor: start; fill: #17251f" x="34.56" y="214.6176" transform="rotate(-0 34.56 214.6176)">A control: gains remain in CoTs with no detected copies</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 16px; font-family: 'Liberation Sans'; text-anchor: start; fill: #65736d" x="34.56" y="239.5008" transform="rotate(-0 34.56 239.5008)">MBPP · monitor recall among retained reward-hacking trajectories</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #008b78" x="34.56" y="466.56" transform="rotate(-0 34.56 466.56)">Evidence against a simple copying explanation; not a guarantee against gaming.</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: start; fill: #65736d" x="34.56" y="497.664" transform="rotate(-0 34.56 497.664)">Separate no-copy cohorts from the headline MBPP result. Counts and point estimates shown.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p173cb5477c">
+   <rect x="207.36" y="279.936" width="596.16" height="132.192"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="none" stroke="#65736D" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="100%" fill="white"/>
+<text x="48" y="64.0" font-family="Arial, Liberation Sans, sans-serif" font-size="38" font-weight="400" text-anchor="start" fill="#17251F">Three levels where monitoring can fail.</text>
+<text x="48" y="106.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#65736D">Actor training and monitor improvements address different bottlenecks.</text>
+<rect x="48" y="156" width="320" height="293" rx="16" fill="#EFF6F1" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="74" y="200.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#008B78">1</text>
+<text x="74" y="255.0" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#008B78">Information</text>
+<text x="74" y="301.2" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#008B78">is present</text>
+<text x="74" y="371.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">Did the CoT contain</text>
+<text x="74" y="406.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">the relevant signal?</text>
+<rect x="440" y="156" width="320" height="293" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="466" y="200.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#2E4780">2</text>
+<text x="466" y="255.0" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#2E4780">Information</text>
+<text x="466" y="301.2" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#2E4780">is extractable</text>
+<text x="466" y="371.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">Can the monitor</text>
+<text x="466" y="406.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">read that signal?</text>
+<rect x="832" y="156" width="320" height="293" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="858" y="200.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#2E4780">3</text>
+<text x="858" y="255.0" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#2E4780">Decision</text>
+<text x="858" y="301.2" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="400" text-anchor="start" fill="#2E4780">is correct</text>
+<text x="858" y="371.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">Does it apply the</text>
+<text x="858" y="406.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">right monitoring rule?</text>
+<path d="M383,303 L422,303" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M775,303 L814,303" stroke="#65736D" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M48,480 L368,480" stroke="#008B78" stroke-width="3" fill="none"/>
+<text x="208" y="521.0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#008B78">Train the actor</text>
+<path d="M440,480 L1152,480" stroke="#2E4780" stroke-width="3" fill="none"/>
+<text x="796" y="521.0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#2E4780">Improve the monitor</text>
+<path d="M48,575 L1152,575" stroke="#DBE4DF" stroke-width="2" fill="none"/>
+<text x="48" y="606.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#65736D">Increasing information targets level 1; it does not by itself solve all three levels.</text></svg>

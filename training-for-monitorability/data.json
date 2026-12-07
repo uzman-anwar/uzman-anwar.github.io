@@ -1,0 +1,67 @@
+{
+  "source_post": {
+    "title": "It is time to start training for (CoT) monitorability!",
+    "authors": [
+      "Usman Anwar",
+      "Tim B Bakker"
+    ],
+    "post_id": "dHZCRm3BenWJtvhfY",
+    "read_date": "2026-12-07"
+  },
+  "argon": {
+    "source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+    "undetected_sabotage": 45.5,
+    "undetected_sabotage_source": "PDF page 125, Figure 3.27. Best elicitation prompt; realistic combined CoT/action monitor.",
+    "completion_without_cot": 82,
+    "completion_with_cot": 85,
+    "completion_source": "PDF pages 129\u2013130, Figure 3.31. Side-task pass rates; separate attack prompts for thinking-on and thinking-off. Reported rounded point estimates. Original figure includes 95% Wilson intervals; not transcribed."
+  },
+  "astra": {
+    "source": "https://deploymentsafety.openai.com/gpt-6-astra/capability-sandbagging",
+    "cot_monitor_recall_wmdp": "<11%",
+    "note": "Section 9.2.2.3.1, explicit evasion-aware prompt; recall on sandbagged questions."
+  },
+  "verbalization": {
+    "source": "https://arxiv.org/abs/2609.36316",
+    "metric": "Spontaneous evaluation-awareness verbalization rate (%)",
+    "data": [
+      {
+        "model": "Qwen",
+        "base": 5.8,
+        "vt": 16.7
+      },
+      {
+        "model": "Inkling",
+        "base": 17.7,
+        "vt": 41.6
+      },
+      {
+        "model": "Kimi",
+        "base": 24.8,
+        "vt": 61.9
+      }
+    ],
+    "note": "Reuses verified VT tweetprint data. The table does not report uncertainty intervals. Models: Qwen3.6-35B-A3B, Inkling, Kimi K2.6."
+  },
+  "mi": {
+    "source": "https://arxiv.org/abs/2610.29734",
+    "no_copy_mbpp": {
+      "source": "Appendix I.2, fig:no-copy-monitorability; appendix/I_mi_mechanism.tex",
+      "before": {
+        "recall": 1.4,
+        "detected": 9,
+        "hacks": 663
+      },
+      "after": {
+        "recall": 27.3,
+        "detected": 223,
+        "hacks": 816
+      },
+      "note": "Retains original CoTs with no detected copies. These are different cohorts from the main MBPP evaluation."
+    },
+    "reused_figures": {
+      "overview": "../monitorability-training/assets/overview.png",
+      "routes": "../monitorability-training/assets/routes.png"
+    }
+  }
+}

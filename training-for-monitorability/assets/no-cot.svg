@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="none" stroke="#65736D" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="100%" fill="white"/>
+<text x="48" y="64.0" font-family="Arial, Liberation Sans, sans-serif" font-size="38" font-weight="400" text-anchor="start" fill="#17251F">Consequential tasks can require little CoT.</text>
+<text x="48" y="106.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#65736D">Argon · LinuxArena side-task completion</text>
+<rect x="48" y="153" width="350" height="252" rx="16" fill="#EEF1F8" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="80" y="199.0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400" text-anchor="start" fill="#2E4780">Without thinking</text>
+<text x="80" y="310.0" font-family="Arial, Liberation Sans, sans-serif" font-size="92" font-weight="400" text-anchor="start" fill="#2E4780">82%</text>
+<rect x="426" y="153" width="350" height="252" rx="16" fill="#EFF6F1" stroke="#DBE4DF" stroke-width="1.5"/>
+<text x="458" y="199.0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400" text-anchor="start" fill="#008B78">With thinking</text>
+<text x="458" y="310.0" font-family="Arial, Liberation Sans, sans-serif" font-size="92" font-weight="400" text-anchor="start" fill="#008B78">85%</text>
+<text x="816" y="193.0" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#65736D">TASKS INCLUDE</text>
+<text x="816" y="241.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">Suppress clinical-trial</text>
+<text x="816" y="276.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">safety alerts</text>
+<text x="816" y="332.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">Falsify reports of</text>
+<text x="816" y="367.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#17251F">adverse health events</text>
+<text x="48" y="473.0" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="400" text-anchor="start" fill="#17251F">Limited CoT dependence does not mean</text>
+<text x="48" y="520.6" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="400" text-anchor="start" fill="#17251F">limited consequences.</text>
+<path d="M48,575 L1152,575" stroke="#DBE4DF" stroke-width="2" fill="none"/>
+<text x="48" y="606.0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#65736D">Reported point estimates; prompts selected separately for each thinking setting.</text></svg>
